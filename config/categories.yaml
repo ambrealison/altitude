@@ -1,0 +1,58 @@
+# Piliers et catégories (« rayons »).
+# Chaque vidéo appartient à un pilier et à une seule catégorie principale.
+# `libelle` : nom complet ; `court` : nom affiché sur les pastilles de l'app.
+# Les trois piliers sont fixes (couleurs, jauge) ; les catégories sont modifiables.
+
+impact:
+  libelle: Altera et impact
+  court: Impact
+  categories:
+    elevage:
+      libelle: Animaux d'élevage et éthique animale
+      court: Élevage
+    proteines:
+      libelle: Protéines alternatives et food tech
+      court: Protéines
+    distribution:
+      libelle: Distribution, systèmes alimentaires et politiques publiques
+      court: Distribution
+    ea:
+      libelle: Altruisme efficace et entrepreneuriat à impact
+      court: Altruisme efficace
+
+monde:
+  libelle: Comprendre le monde
+  court: Monde
+  categories:
+    ia:
+      libelle: IA, sécurité, gouvernance et état de l'art
+      court: IA
+    conversations:
+      libelle: Grandes conversations (interviews longues)
+      court: Conversations
+    batisseurs:
+      libelle: Bâtisseurs (entrepreneuriat éthique, artisanat, petites équipes, mission)
+      court: Bâtisseurs
+    fond:
+      libelle: Science, histoire et idées de fond
+      court: Idées de fond
+
+interieur:
+  libelle: Intériorité
+  court: Intériorité
+  categories:
+    meditation:
+      libelle: Méditation exigeante et nature de l'esprit
+      court: Méditation
+    compassion:
+      libelle: Compassion radicale (metta, tonglen, altruisme vécu)
+      court: Compassion
+    experiences:
+      libelle: Expériences fortes (jhanas, absorption, retraites, états non ordinaires sans substance)
+      court: Expériences fortes
+    metamoderne:
+      libelle: Métamodernisme (politique, culture, art)
+      court: Métamodernisme
+    sagesse:
+      libelle: Philosophie de vie et spiritualité laïque
+      court: Sagesse

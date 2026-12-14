@@ -1,0 +1,28 @@
+# Envies (« mood »). Vocabulaire fermé attribué par le curateur, 1 à 3 par vidéo.
+# `libelle` : texte de la pastille dans l'app ; `definition` : consigne pour le curateur.
+
+utile:
+  libelle: Utile pour Altera
+  definition: Je peux en tirer une idée, un argument ou un contact pour Altera dans les prochaines semaines.
+comprendre:
+  libelle: Comprendre en profondeur
+  definition: Dense, exigeant, demande de la concentration ; je ressors avec un modèle mental nouveau.
+elan:
+  libelle: Prendre de l'élan
+  definition: Inspirant, ambitieux, des modèles de personnes qui font des choses difficiles et bonnes.
+bousculer:
+  libelle: Être bousculé
+  definition: Contre-intuitif, remet en cause une de mes positions (y compris sur l'altruisme efficace, la transition protéique ou l'IA).
+ralentir:
+  libelle: Ralentir, me recentrer
+  definition: Calme, contemplatif, pas d'actualité, aucune urgence.
+ecouter:
+  libelle: Juste écouter
+  definition: L'image n'apporte rien ; je peux l'écouter en marchant, en courant ou en cuisinant.
+dense:
+  libelle: Court et dense
+  definition: Entre 20 et 35 minutes, forte densité d'idées.
+  # Attribuée aussi automatiquement par le pipeline quand la durée est dans cette plage
+  # et que le score est élevé.
+  duree_min: 20
+  duree_max: 35

@@ -1,0 +1,54 @@
+# Requêtes de découverte (search.list, 100 unités de quota chacune).
+# Le pipeline tourne entre les catégories d'un passage à l'autre pour rester
+# sous `decouverte.max_requetes_par_passage` (settings.yaml).
+# `langue` sert au paramètre relevanceLanguage.
+
+elevage:
+  - { q: farmed animal welfare, langue: en }
+  - { q: factory farming investigation, langue: en }
+  - { q: bien-être animal élevage, langue: fr }
+proteines:
+  - { q: alternative protein, langue: en }
+  - { q: precision fermentation, langue: en }
+  - { q: protéines végétales, langue: fr }
+distribution:
+  - { q: protein transition retail, langue: en }
+  - { q: supermarket plant-based sales, langue: en }
+  - { q: grande distribution alimentation durable, langue: fr }
+ea:
+  - { q: effective altruism, langue: en }
+  - { q: charity entrepreneurship, langue: en }
+  - { q: moral ambition, langue: en }
+ia:
+  - { q: AI safety research interview, langue: en }
+  - { q: METR AI agents evaluation, langue: en }
+  - { q: AI governance, langue: en }
+conversations:
+  - { q: long form interview philosophy science, langue: en }
+batisseurs:
+  - { q: founder mission driven company interview, langue: en }
+  - { q: calm company, langue: en }
+fond:
+  - { q: conférence histoire des sciences, langue: fr }
+  - { q: lecture history of ideas, langue: en }
+meditation:
+  - { q: Sam Harris meditation, langue: en }
+  - { q: nature of mind teaching, langue: en }
+  - { q: non-dual awareness talk, langue: en }
+compassion:
+  - { q: metta meditation teaching, langue: en }
+  - { q: tonglen, langue: en }
+  - { q: compassion neuroscience Matthieu Ricard, langue: en }
+experiences:
+  - { q: jhana meditation, langue: en }
+  - { q: cessation meditation, langue: en }
+  - { q: retraite méditation silence témoignage, langue: fr }
+metamoderne:
+  - { q: metamodernism, langue: en }
+  - { q: metamodern politics, langue: en }
+  - { q: Hanzi Freinacht, langue: en }
+  - { q: métamodernisme, langue: fr }
+sagesse:
+  - { q: spiritualité laïque, langue: fr }
+  - { q: Comte-Sponville, langue: fr }
+  - { q: philosophy of meaning, langue: en }

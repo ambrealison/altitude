@@ -1,0 +1,60 @@
+# Réglages du pipeline et de l'édition.
+
+edition:
+  taille: 18 # nombre de propositions (entre 15 et 24)
+  par_pilier:
+    cible: 6
+    min: 4
+    max: 8
+  diversite:
+    max_par_chaine: 2
+    max_par_categorie: 3 # dans un même pilier
+    min_courtes: 4 # vidéos de 45 minutes ou moins
+    duree_courte_minutes: 45
+    min_par_envie: 3 # quand le contenu le permet
+    min_francais_par_pilier: 1 # quand il y en a une de niveau suffisant
+  pistes:
+    nombre: 3
+    max_total_minutes: 180
+  gardees_max: 10
+
+cadence:
+  heures_entre_editions: 72
+  seuil_heures: 70 # en dessous, le passage quotidien ne fait rien
+  retard_jours: 4 # l'app affiche le bandeau de retard au delà
+
+fenetres:
+  collecte_jours: 7
+  collecte_priorite_max_jours: 30 # si un pilier manque de contenu frais
+  decouverte_jours: 30
+  editions_recentes_exclues: 3 # une vidéo proposée dans les 3 dernières éditions ne revient pas
+
+decouverte:
+  max_requetes_par_passage: 20
+  max_resultats_par_requete: 15
+
+seuils:
+  priorite: 7
+  confiance: 7
+  abonnement: 7
+  decouverte: 8
+  interieur: 8 # pilier Intériorité : 8 dans tous les cas
+
+curateur:
+  mode: llm # llm ou heuristic (mode de secours sans modèle)
+  taille_lot: 18 # 15 à 20 candidats par appel
+  modele_notation: claude-sonnet-5-5
+  effort_notation: low
+  modele_edition: claude-opus-5-5
+  effort_edition: medium
+
+# Tarifs en dollars par million de jetons (vérifiés le 14 décembre 2026).
+tarifs_usd_par_mtok:
+  claude-sonnet-5-5: { entree: 2.0, sortie: 10.0, cache_lecture: 0.10, cache_ecriture: 2.5 }
+  claude-opus-5-5: { entree: 4.0, sortie: 20.0, cache_lecture: 0.20, cache_ecriture: 5.0 }
+
+budget:
+  alerte_mensuelle_usd: 15
+
+quota_youtube:
+  quotidien: 10000

@@ -1,0 +1,44 @@
+# Filtre dur, appliqué avant tout passage par le curateur.
+
+# Durée minimale en minutes (les Shorts et formats courts sont écartés).
+duree_min_minutes: 20
+
+# Catégories YouTube exclues d'office : Music (10), Sports (17), Gaming (20).
+# Entertainment (24) passe au curateur : beaucoup de podcasts y sont rangés.
+categories_youtube_exclues: [10, 17, 20]
+
+# Toute chaîne dont le nom ou le handle contient l'un de ces motifs est exclue.
+chaines_exclues_motifs:
+  - blitzstream
+
+# Mots-clés d'exclusion, cherchés dans le titre (insensible à la casse et aux accents).
+mots_cles_exclus:
+  - chess
+  - échecs
+  - poker
+  - trailer
+  - bande-annonce
+  - bande annonce
+  - reaction
+  - réaction
+  - react
+  - tier list
+  - "#shorts"
+  - asmr
+  - sleep music
+  - hypnose
+  - hypnosis
+  - manifest
+  - manifestation
+  - loi de l'attraction
+  - law of attraction
+  - compilation
+  - best of
+  - highlights
+
+# Motifs de titre ou de chaîne signalant un extrait (« clip ») d'un épisode complet.
+motifs_extraits:
+  - clips
+  - " clip"
+  - extrait
+  - "#short"
