@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Altitude</title>
+  <rect width="512" height="512" fill="#1c1d1f"/>
+  <circle cx="364" cy="150" r="22" fill="#d9a273"/>
+  <polyline points="92,356 188,236 238,288 316,180 420,356" fill="none" stroke="#f1e9da" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="400" x2="420" y2="400" stroke="#8d9a6a" stroke-width="14" stroke-linecap="round"/>
+</svg>

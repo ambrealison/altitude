@@ -12,6 +12,7 @@
     "e2e",
     "vite.config.ts",
     "playwright.config.ts",
-    "vitest.config.ts"
+    "vitest.config.ts",
+    "app/src/**/*.test.ts"
   ]
 }

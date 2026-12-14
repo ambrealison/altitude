@@ -9,3 +9,4 @@ playwright-report/
 pipeline/out/
 *.log
 .DS_Store
+.data-repo/

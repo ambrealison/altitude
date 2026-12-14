@@ -39,20 +39,37 @@ async function networkFirst(request) {
     if (response.ok) await cache.put(request.url.split('?')[0], response.clone());
     return response;
   } catch {
-    const cached = await cache.match(request.url.split('?')[0]);
+    const cached = await cache.match(request.url.split('?')[0], { ignoreVary: true });
     if (cached) return cached;
     throw new Error('offline and not cached');
   }
 }
 
-async function shellFirst(request) {
+// Navigation: network first (with a short timeout) so an online user always gets the
+// index.html that matches the assets on the server; the precached copy when offline.
+async function navigation(request) {
   const cache = await caches.open(SHELL_CACHE);
-  const cached = await cache.match(request, { ignoreSearch: request.mode === 'navigate' });
-  if (cached) return cached;
-  if (request.mode === 'navigate') {
-    const index = await cache.match('./');
-    if (index) return index;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const response = await fetch(request, { signal: controller.signal });
+    clearTimeout(timer);
+    if (response.ok) return response;
+    throw new Error(`HTTP ${response.status}`);
+  } catch {
+    const cached =
+      (await cache.match('./', { ignoreVary: true })) ??
+      (await caches.match(request, { ignoreSearch: true, ignoreVary: true }));
+    if (cached) return cached;
+    throw new Error('offline and not cached');
   }
+}
+
+// Hashed assets, icons and fonts: any cache first (old versions included), then network.
+// ignoreVary: the server may send `Vary: Origin`, and module scripts carry an Origin header.
+async function shellFirst(request) {
+  const cached = await caches.match(request, { ignoreVary: true });
+  if (cached) return cached;
   return fetch(request);
 }
 
@@ -63,6 +80,10 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (isDataRequest(url)) {
     event.respondWith(networkFirst(request));
+    return;
+  }
+  if (request.mode === 'navigate') {
+    event.respondWith(navigation(request));
     return;
   }
   event.respondWith(shellFirst(request));

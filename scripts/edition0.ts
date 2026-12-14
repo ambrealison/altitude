@@ -34,6 +34,7 @@ async function fromApi(ids: string[], key: string): Promise<Map<string, Meta>> {
   url.searchParams.set('key', key);
   const res = await fetch(url);
   if (!res.ok) throw new Error(`videos.list failed: HTTP ${res.status}`);
+  // biome-ignore lint/suspicious/noExplicitAny: raw YouTube API JSON, checked field by field below
   const body = (await res.json()) as { items: Array<Record<string, any>> };
   const out = new Map<string, Meta>();
   for (const it of body.items) {
