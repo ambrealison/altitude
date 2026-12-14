@@ -1,0 +1,1067 @@
+{
+  "schema": 1,
+  "id": "2026-12-14",
+  "publiee_le": "2026-12-14T05:17:00Z",
+  "prochaine_le": "2026-12-17T05:17:00Z",
+  "edito": "Édition zéro, choisie à la main. Le fil : comprendre comment se décident les choses, du rayon d'un grand distributeur aux laboratoires d'IA, et ce qu'on fait de soi au milieu. À ne pas rater : Peter Singer et John Webster, aux sources du bien-être animal en élevage. Ce qui manquait : du métamodernisme de niveau suffisant.",
+  "secours": false,
+  "pistes": [
+    "Pi-lW1DWd3s",
+    "Xj37aSgvqPQ",
+    "-6ul7qHkICQ"
+  ],
+  "joker": "bZkiGbYL6As",
+  "stats": {
+    "total_min": 1230,
+    "par_pilier_min": {
+      "impact": 549,
+      "monde": 416,
+      "interieur": 265
+    }
+  },
+  "videos": [
+    {
+      "id": "Pi-lW1DWd3s",
+      "url": "https://www.youtube.com/watch?v=Pi-lW1DWd3s",
+      "titre_original": "Carrefour sait TOUT de vous, Alexandre Bompard me raconte les coulisses de la grande distribution",
+      "titre_sobre": "Alexandre Bompard (Carrefour) : données clients et coulisses de la distribution",
+      "chaine": "Matthieu Stefani - Génération Do It Yourself",
+      "chaine_id": "UCQ1ffXBtmuSbSxmaM363-eA",
+      "duree_s": 10770,
+      "publiee_le": "2026-12-13",
+      "langue": "fr",
+      "pilier": "impact",
+      "categorie": "distribution",
+      "envies": [
+        "utile",
+        "comprendre",
+        "ecouter"
+      ],
+      "energie": "moyenne",
+      "intense": false,
+      "note": "Le PDG de Carrefour sur les données clients, la marque propre et les coulisses de la distribution.",
+      "pour_altera": "Comprendre comment un grand distributeur français pense ses données.",
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "Carrefour livre 40 % de Paris"
+        },
+        {
+          "debut_s": 933,
+          "titre": "Cyberattaque, Covid, Trump : la crise, \"le nouveau normal\" du patron"
+        },
+        {
+          "debut_s": 1203,
+          "titre": "Se retrouver seul dans une chambre à Annecy dès 14 ans"
+        },
+        {
+          "debut_s": 1504,
+          "titre": "\"Les énarques ne sont pas tous pareils\""
+        },
+        {
+          "debut_s": 2342,
+          "titre": "Faut-il avoir connu l'entreprise pour diriger le pays ?"
+        },
+        {
+          "debut_s": 2661,
+          "titre": "Canal, Europe 1, Fnac, Carrefour : toujours des modèles donnés pour morts"
+        },
+        {
+          "debut_s": 3009,
+          "titre": "Redonner le goût du risque à une boîte vieillissante"
+        },
+        {
+          "debut_s": 3877,
+          "titre": "Les coulisses de la fusion Fnac / Darty"
+        },
+        {
+          "debut_s": 4585,
+          "titre": "Pourquoi quitter Fnac -Darty pour prendre la tête de Carrefour"
+        },
+        {
+          "debut_s": 4956,
+          "titre": "De quoi meurent les grandes entreprises ?"
+        },
+        {
+          "debut_s": 5383,
+          "titre": "La règle du patron"
+        },
+        {
+          "debut_s": 6099,
+          "titre": "Le nouveau modèle économique de Carrefour"
+        },
+        {
+          "debut_s": 6790,
+          "titre": "\"Dans quelques mois, nous serons à l'équilibre sur toutes nos activités d'e-commerce\""
+        },
+        {
+          "debut_s": 7201,
+          "titre": "Tout ce que l'IA va transformer dans les magasins et les entrepôts"
+        },
+        {
+          "debut_s": 8604,
+          "titre": "Chaîne du froid piratée : ils ont perdu 20 % de cours de bourse en une semaine"
+        },
+        {
+          "debut_s": 9121,
+          "titre": "La différence abyssale entre Walmart et les européens"
+        },
+        {
+          "debut_s": 9848,
+          "titre": "L'ascenseur social de Carrefour"
+        }
+      ],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "confiance",
+      "score": 8
+    },
+    {
+      "id": "VNVGWx-c1U8",
+      "url": "https://www.youtube.com/watch?v=VNVGWx-c1U8",
+      "titre_original": "the ethics of animal welfare with JOHN WEBSTER",
+      "titre_sobre": "John Webster avec Peter Singer : l'éthique du bien-être animal",
+      "chaine": "Peter Singer",
+      "chaine_id": "UC20JvMah3yzx8SthM5OOCzA",
+      "duree_s": 2983,
+      "publiee_le": "2026-12-10",
+      "langue": "en",
+      "pilier": "impact",
+      "categorie": "elevage",
+      "envies": [
+        "comprendre",
+        "utile"
+      ],
+      "energie": "moyenne",
+      "intense": false,
+      "note": "Peter Singer reçoit John Webster, l'un des pères des « Five Freedoms », le cadre de référence du bien-être en élevage.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "What it means for animals to live well"
+        },
+        {
+          "debut_s": 92,
+          "titre": "John Webster’s path into animal welfare"
+        },
+        {
+          "debut_s": 251,
+          "titre": "How the Five Freedoms began"
+        },
+        {
+          "debut_s": 403,
+          "titre": "Defining animal welfare and human responsibility"
+        },
+        {
+          "debut_s": 544,
+          "titre": "What hens can teach us about animal minds"
+        },
+        {
+          "debut_s": 810,
+          "titre": "Birds, crows and invertebrate welfare"
+        },
+        {
+          "debut_s": 1015,
+          "titre": "Pet welfare, breeding and companionship"
+        },
+        {
+          "debut_s": 1233,
+          "titre": "The Five Freedoms and freedom of choice"
+        },
+        {
+          "debut_s": 1438,
+          "titre": "Farmed animals and the role of supermarkets"
+        },
+        {
+          "debut_s": 1731,
+          "titre": "Wild animals, stress and suffering"
+        },
+        {
+          "debut_s": 1988,
+          "titre": "Food choices and sustainable agriculture"
+        },
+        {
+          "debut_s": 2224,
+          "titre": "Sentience, consciousness and dogs"
+        },
+        {
+          "debut_s": 2535,
+          "titre": "Gaps in our understanding of animals"
+        },
+        {
+          "debut_s": 2600,
+          "titre": "Eden, ecology and the balance of nature"
+        },
+        {
+          "debut_s": 2751,
+          "titre": "A life shaped by curiosity and impact"
+        },
+        {
+          "debut_s": 2892,
+          "titre": "Wellbeing, autonomy and justice in animal ethics"
+        }
+      ],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "priorite",
+      "score": 8
+    },
+    {
+      "id": "ZALpqiZiOcQ",
+      "url": "https://www.youtube.com/watch?v=ZALpqiZiOcQ",
+      "titre_original": "2026 Faunalytics Town Hall",
+      "titre_sobre": "Faunalytics : le point annuel 2026 sur ses recherches",
+      "chaine": "Faunalytics",
+      "chaine_id": "UChqxW8NQHth--XJj6aTTS2w",
+      "duree_s": 2962,
+      "publiee_le": "2026-12-09",
+      "langue": "en",
+      "pilier": "impact",
+      "categorie": "elevage",
+      "envies": [
+        "utile"
+      ],
+      "energie": "moyenne",
+      "intense": false,
+      "note": "Le point annuel de Faunalytics sur ses recherches.",
+      "pour_altera": "Voir quelles données manquent au mouvement.",
+      "meilleur_passage": null,
+      "chapitres": [],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "priorite",
+      "score": 8
+    },
+    {
+      "id": "4U_8HA_CqIo",
+      "url": "https://www.youtube.com/watch?v=4U_8HA_CqIo",
+      "titre_original": "Melanie Challenger | Does ALL Life Matter? | Sentientism 256",
+      "titre_sobre": "Melanie Challenger : toute vie compte-t-elle ?",
+      "chaine": "Sentientism",
+      "chaine_id": "UCMfzOpbOeXRhZBXYRHkpPEg",
+      "duree_s": 5661,
+      "publiee_le": "2026-12-11",
+      "langue": "en",
+      "pilier": "impact",
+      "categorie": "elevage",
+      "envies": [
+        "bousculer",
+        "comprendre",
+        "ecouter"
+      ],
+      "energie": "haute",
+      "intense": false,
+      "note": "La philosophe Melanie Challenger interroge les frontières de notre cercle moral.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "Clips"
+        },
+        {
+          "debut_s": 56,
+          "titre": "Welcome"
+        },
+        {
+          "debut_s": 176,
+          "titre": "Melanie's Intro"
+        },
+        {
+          "debut_s": 330,
+          "titre": "What's Real?"
+        },
+        {
+          "debut_s": 1194,
+          "titre": "What Matters?"
+        },
+        {
+          "debut_s": 2452,
+          "titre": "Who Matters?"
+        },
+        {
+          "debut_s": 4985,
+          "titre": "A Better World"
+        },
+        {
+          "debut_s": 5620,
+          "titre": "Follow Melanie"
+        }
+      ],
+      "podcast_url": "https://open.spotify.com/show/3c9OG5Mwf7PGChWFYBzuQI",
+      "integrable": true,
+      "source": "priorite",
+      "score": 8
+    },
+    {
+      "id": "uIPDh1jRjDM",
+      "url": "https://www.youtube.com/watch?v=uIPDh1jRjDM",
+      "titre_original": "Gail Eisnitz | Undercover Agent for Animals | Sentientism 255",
+      "titre_sobre": "Gail Eisnitz : des décennies d'enquête dans les abattoirs",
+      "chaine": "Sentientism",
+      "chaine_id": "UCMfzOpbOeXRhZBXYRHkpPEg",
+      "duree_s": 4086,
+      "publiee_le": "2026-12-08",
+      "langue": "en",
+      "pilier": "impact",
+      "categorie": "elevage",
+      "envies": [
+        "elan",
+        "ecouter"
+      ],
+      "energie": "moyenne",
+      "intense": true,
+      "note": "Gail Eisnitz, autrice de l'enquête « Slaughterhouse », sur des décennies d'investigation en abattoir. Contenu éprouvant.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "Clips"
+        },
+        {
+          "debut_s": 61,
+          "titre": "Welcome"
+        },
+        {
+          "debut_s": 170,
+          "titre": "Intro"
+        },
+        {
+          "debut_s": 342,
+          "titre": "What's Real?"
+        },
+        {
+          "debut_s": 1315,
+          "titre": "What Matters?"
+        },
+        {
+          "debut_s": 1658,
+          "titre": "Who Matters?"
+        },
+        {
+          "debut_s": 2580,
+          "titre": "A Better World"
+        },
+        {
+          "debut_s": 3949,
+          "titre": "Follow Gail"
+        }
+      ],
+      "podcast_url": "https://open.spotify.com/show/3c9OG5Mwf7PGChWFYBzuQI",
+      "integrable": true,
+      "source": "priorite",
+      "score": 8
+    },
+    {
+      "id": "bZkiGbYL6As",
+      "url": "https://www.youtube.com/watch?v=bZkiGbYL6As",
+      "titre_original": "Les essais randomisés contrôlés ne sont pas efficaces - Automnales de l'AE 2026",
+      "titre_sobre": "Les limites des essais randomisés contrôlés pour mesurer l'efficacité",
+      "chaine": "Altruisme Efficace France",
+      "chaine_id": "UChY4ssLjvhnQivP1FCmwNTw",
+      "duree_s": 2925,
+      "publiee_le": "2026-12-09",
+      "langue": "fr",
+      "pilier": "impact",
+      "categorie": "ea",
+      "envies": [
+        "bousculer",
+        "utile"
+      ],
+      "energie": "haute",
+      "intense": false,
+      "note": "Une critique des essais randomisés contrôlés comme étalon de l'efficacité.",
+      "pour_altera": "Utile pour penser les limites de toute mesure d'impact.",
+      "meilleur_passage": null,
+      "chapitres": [],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "priorite",
+      "score": 8
+    },
+    {
+      "id": "P8PV50tMDCU",
+      "url": "https://www.youtube.com/watch?v=P8PV50tMDCU",
+      "titre_original": "Dr. Kurt Selle: Scale-down and spectral sensing fermentation process development",
+      "titre_sobre": "Kurt Selle : fermentation à petite échelle et capteurs spectraux",
+      "chaine": "The Good Food Institute",
+      "chaine_id": "UCOGnJbUSyBdSfAfFg7ZucPA",
+      "duree_s": 3550,
+      "publiee_le": "2026-12-10",
+      "langue": "en",
+      "pilier": "impact",
+      "categorie": "proteines",
+      "envies": [
+        "comprendre"
+      ],
+      "energie": "haute",
+      "intense": false,
+      "note": "Présentation technique sur la fermentation et le pilotage des bioprocédés, pour qui veut comprendre ce qui freine le passage à l'échelle.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "priorite",
+      "score": 8
+    },
+    {
+      "id": "Xj37aSgvqPQ",
+      "url": "https://www.youtube.com/watch?v=Xj37aSgvqPQ",
+      "titre_original": "What it’s Like Being a Therapist for People Working in AI Right Now",
+      "titre_sobre": "Une thérapeute des équipes de l'IA : la santé mentale dans la course aux modèles",
+      "chaine": "80,000 Hours",
+      "chaine_id": "UCafjal1QYJ3rb0Y9xZk1Ezg",
+      "duree_s": 7215,
+      "publiee_le": "2026-12-08",
+      "langue": "en",
+      "pilier": "monde",
+      "categorie": "ia",
+      "envies": [
+        "comprendre",
+        "ecouter"
+      ],
+      "energie": "legere",
+      "intense": false,
+      "note": "La santé mentale de ceux qui construisent l'IA, vue par une thérapeute : un angle humain sur la course aux modèles.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "Cold open"
+        },
+        {
+          "debut_s": 35,
+          "titre": "Warning: this episode gets heavy, but it’s full of things that help"
+        },
+        {
+          "debut_s": 132,
+          "titre": "When private fears about AI go public"
+        },
+        {
+          "debut_s": 509,
+          "titre": "AI risk suddenly feels viscerally real"
+        },
+        {
+          "debut_s": 860,
+          "titre": "Hypervigilance, numbing, and entering “trauma territory”"
+        },
+        {
+          "debut_s": 1532,
+          "titre": "Guilt and shame at the frontier"
+        },
+        {
+          "debut_s": 1864,
+          "titre": "AI and the ambiguous loss of the future"
+        },
+        {
+          "debut_s": 2269,
+          "titre": "Living in the same weather as your patients"
+        },
+        {
+          "debut_s": 2692,
+          "titre": "Parenting when the future feels uncertain"
+        },
+        {
+          "debut_s": 3146,
+          "titre": "When the threat is real, find “islands of safety”"
+        },
+        {
+          "debut_s": 3523,
+          "titre": "Is AI risk really like living in a war zone?"
+        },
+        {
+          "debut_s": 3803,
+          "titre": "Distancing isn’t denial"
+        },
+        {
+          "debut_s": 4542,
+          "titre": "AI anxiety is really five emotions"
+        },
+        {
+          "debut_s": 4962,
+          "titre": "Why grief is better than anxiety"
+        },
+        {
+          "debut_s": 5343,
+          "titre": "Grieve the expectation, but keep the wish"
+        },
+        {
+          "debut_s": 5788,
+          "titre": "Hope that survives uncertainty"
+        },
+        {
+          "debut_s": 6692,
+          "titre": "Why Daria is hopeful about AI safety"
+        }
+      ],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "priorite",
+      "score": 8
+    },
+    {
+      "id": "yXDQ3dKVqxc",
+      "url": "https://www.youtube.com/watch?v=yXDQ3dKVqxc",
+      "titre_original": "Kevin Roose on AI Lab Rivalries, the Doomers, and the Future of Work",
+      "titre_sobre": "Kevin Roose avec Tyler Cowen : rivalités des laboratoires d'IA et doomers",
+      "chaine": "Conversations with Tyler",
+      "chaine_id": "UC_AnpBvnhXTcipgGEHLWoOg",
+      "duree_s": 4168,
+      "publiee_le": "2026-12-09",
+      "langue": "en",
+      "pilier": "monde",
+      "categorie": "ia",
+      "envies": [
+        "comprendre",
+        "ecouter"
+      ],
+      "energie": "moyenne",
+      "intense": false,
+      "note": "Kevin Roose, journaliste qui suit les laboratoires d'IA, interrogé par Tyler Cowen sur leurs rivalités et sur le camp des « doomers ».",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "Support CWT"
+        },
+        {
+          "debut_s": 131,
+          "titre": "On the early years of OpenAI"
+        },
+        {
+          "debut_s": 711,
+          "titre": "On the AI doomers"
+        },
+        {
+          "debut_s": 994,
+          "titre": "On Google and AI"
+        },
+        {
+          "debut_s": 1331,
+          "titre": "On Meta and AI"
+        },
+        {
+          "debut_s": 1514,
+          "titre": "On Elon, space, and AI"
+        },
+        {
+          "debut_s": 1705,
+          "titre": "On personnel shuffling at AI companies"
+        },
+        {
+          "debut_s": 1803,
+          "titre": "On AI and existential risk"
+        },
+        {
+          "debut_s": 2003,
+          "titre": "On whether AI labs will feel normal"
+        },
+        {
+          "debut_s": 2221,
+          "titre": "On philanthropy and AI"
+        },
+        {
+          "debut_s": 2634,
+          "titre": "On the media's slow AI coverage"
+        },
+        {
+          "debut_s": 2996,
+          "titre": "On content creation in the age of AI"
+        },
+        {
+          "debut_s": 3407,
+          "titre": "On Sydney, AI hardware, and trust"
+        },
+        {
+          "debut_s": 3672,
+          "titre": "On Liberty University vs. Brown University"
+        },
+        {
+          "debut_s": 3860,
+          "titre": "On what’s next"
+        }
+      ],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "confiance",
+      "score": 8
+    },
+    {
+      "id": "eog15BLdmh4",
+      "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+      "titre_original": "What could AI help us discover?",
+      "titre_sobre": "Anthropic : ce que l'IA pourrait aider à découvrir en science",
+      "chaine": "Anthropic",
+      "chaine_id": "UCrDwWp7EBBv4NwvScIpBDOA",
+      "duree_s": 2165,
+      "publiee_le": "2026-12-11",
+      "langue": "en",
+      "pilier": "monde",
+      "categorie": "ia",
+      "envies": [
+        "elan",
+        "dense"
+      ],
+      "energie": "moyenne",
+      "intense": false,
+      "note": "Ce que l'IA pourrait permettre de découvrir en science, vu par Anthropic.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "confiance",
+      "score": 8
+    },
+    {
+      "id": "S402tNrNeg4",
+      "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
+      "titre_original": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
+      "titre_sobre": "La NSA s'en mêle : l'État américain et le sérieux de l'IA",
+      "chaine": "AI Explained",
+      "chaine_id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+      "duree_s": 1384,
+      "publiee_le": "2026-12-07",
+      "langue": "en",
+      "pilier": "monde",
+      "categorie": "ia",
+      "envies": [
+        "dense",
+        "comprendre"
+      ],
+      "energie": "moyenne",
+      "intense": false,
+      "note": "Ce que l'implication de la NSA dit de la prise de conscience de l'État américain sur l'IA.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "Introduction"
+        },
+        {
+          "debut_s": 234,
+          "titre": "A cap on superintelligence?"
+        },
+        {
+          "debut_s": 604,
+          "titre": "can perplexity be gamed?"
+        },
+        {
+          "debut_s": 739,
+          "titre": "No wall"
+        },
+        {
+          "debut_s": 1002,
+          "titre": "superintelligence moment vs permanent condition"
+        },
+        {
+          "debut_s": 1188,
+          "titre": "Four Models of Threat"
+        }
+      ],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "confiance",
+      "score": 8
+    },
+    {
+      "id": "AabK-NTWK5s",
+      "url": "https://www.youtube.com/watch?v=AabK-NTWK5s",
+      "titre_original": "The Case for AI Optimism | DHH & Tobi Lütke",
+      "titre_sobre": "DHH et Tobi Lütke : ce qu'une personne seule peut construire",
+      "chaine": "David Senra",
+      "chaine_id": "UCy2FPslt0LLPsIV0iukvHpQ",
+      "duree_s": 5375,
+      "publiee_le": "2026-12-13",
+      "langue": "en",
+      "pilier": "monde",
+      "categorie": "batisseurs",
+      "envies": [
+        "elan",
+        "ecouter"
+      ],
+      "energie": "legere",
+      "intense": false,
+      "note": "Ce qu'une personne seule peut construire, avec DHH et Tobi Lütke : artisanat, petites équipes, logiciel.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "confiance",
+      "score": 8
+    },
+    {
+      "id": "asPA1ke_c8c",
+      "url": "https://www.youtube.com/watch?v=asPA1ke_c8c",
+      "titre_original": "A grounding conversation on what AI is not changing | Jeff Patton",
+      "titre_sobre": "Jeff Patton : ce que l'IA ne change pas dans le travail produit",
+      "chaine": "Lenny's Podcast",
+      "chaine_id": "UC6t1O76G0jYXOAoYCm153dA",
+      "duree_s": 4648,
+      "publiee_le": "2026-12-13",
+      "langue": "en",
+      "pilier": "monde",
+      "categorie": "batisseurs",
+      "envies": [
+        "utile",
+        "ralentir"
+      ],
+      "energie": "legere",
+      "intense": false,
+      "note": "Ce que l'IA ne change pas dans le travail produit, une conversation volontairement ancrée.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "Teaser"
+        },
+        {
+          "debut_s": 91,
+          "titre": "Introduction"
+        },
+        {
+          "debut_s": 150,
+          "titre": "What is not changing in product development"
+        },
+        {
+          "debut_s": 340,
+          "titre": "“Third-world product culture” and the feature factory reality"
+        },
+        {
+          "debut_s": 717,
+          "titre": "Real product thinking: output, outcome, and impact"
+        },
+        {
+          "debut_s": 881,
+          "titre": "The two things Jeff looks for in a good product team"
+        },
+        {
+          "debut_s": 1206,
+          "titre": "AI tools that synthesize customer data: useful or dangerous?"
+        },
+        {
+          "debut_s": 1385,
+          "titre": "The most common mistakes people make building with AI"
+        },
+        {
+          "debut_s": 1628,
+          "titre": "What Jeff looks for in a strong product person"
+        },
+        {
+          "debut_s": 1844,
+          "titre": "The Makers Manifesto and the tension between mission and revenue"
+        },
+        {
+          "debut_s": 2037,
+          "titre": "Agile vs. waterfall: what people get wrong about both"
+        },
+        {
+          "debut_s": 2746,
+          "titre": "User story mapping explained"
+        },
+        {
+          "debut_s": 3318,
+          "titre": "Community Q&A"
+        },
+        {
+          "debut_s": 4049,
+          "titre": "Lightning round"
+        }
+      ],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "confiance",
+      "score": 8
+    },
+    {
+      "id": "-6ul7qHkICQ",
+      "url": "https://www.youtube.com/watch?v=-6ul7qHkICQ",
+      "titre_original": "ANDRÉ COMTE-SPONVILLE : peut-on être spirituel SANS CROIRE EN DIEU ?",
+      "titre_sobre": "André Comte-Sponville : peut-on être spirituel sans Dieu ?",
+      "chaine": "France Culture",
+      "chaine_id": "UCd5DKToXYTKAQ6khzewww2g",
+      "duree_s": 3218,
+      "publiee_le": "2026-12-12",
+      "langue": "fr",
+      "pilier": "interieur",
+      "categorie": "sagesse",
+      "envies": [
+        "ralentir",
+        "comprendre",
+        "ecouter"
+      ],
+      "energie": "moyenne",
+      "intense": false,
+      "note": "Une spiritualité sans Dieu : expérience mystique, silence, présence, par l'auteur de « L'esprit de l'athéisme ».",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "Spiritualité, mysticisme et athéisme : comment y croire sans croire ?"
+        },
+        {
+          "debut_s": 150,
+          "titre": "Spinoza et l’expérience de l’éternité"
+        },
+        {
+          "debut_s": 230,
+          "titre": "Qu’est-ce que la spiritualité pour un athée ?"
+        },
+        {
+          "debut_s": 400,
+          "titre": "« Un mysticisme sans mystère » : peut-on être mystique sans croire en Dieu ?"
+        },
+        {
+          "debut_s": 750,
+          "titre": "L’expérience mystique d’André Comte-Sponville dans une forêt"
+        },
+        {
+          "debut_s": 1215,
+          "titre": "Simone Weil : la religion, la grâce et le désir de mort"
+        },
+        {
+          "debut_s": 1720,
+          "titre": "Simone Weil et le renoncement à l’avenir"
+        },
+        {
+          "debut_s": 1905,
+          "titre": "Comment habiter le présent et vivre dans l’éternité ?"
+        },
+        {
+          "debut_s": 2260,
+          "titre": "Etty Hillesum : une spiritualité au cœur de la persécution nazie"
+        },
+        {
+          "debut_s": 2690,
+          "titre": "Etty Hillesum, Dieu en soi et la différence entre extase et instase"
+        },
+        {
+          "debut_s": 2920,
+          "titre": "Le silence, la méditation et les expériences spirituelles"
+        },
+        {
+          "debut_s": 3075,
+          "titre": "Que reste-t-il de la foi et de l’espérance quand on devient athée ?"
+        }
+      ],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "confiance",
+      "score": 8
+    },
+    {
+      "id": "5KqVDbEzSus",
+      "url": "https://www.youtube.com/watch?v=5KqVDbEzSus",
+      "titre_original": "André Comte-Sponville : AIMER LA VIE malgré le TRAGIQUE",
+      "titre_sobre": "André Comte-Sponville : aimer la vie malgré le tragique",
+      "chaine": "France Culture",
+      "chaine_id": "UCd5DKToXYTKAQ6khzewww2g",
+      "duree_s": 3182,
+      "publiee_le": "2026-12-12",
+      "langue": "fr",
+      "pilier": "interieur",
+      "categorie": "sagesse",
+      "envies": [
+        "ralentir",
+        "ecouter"
+      ],
+      "energie": "legere",
+      "intense": false,
+      "note": "Aimer la vie sans illusion sur le tragique de l'existence.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "Camus, Épicure : comment faire face au tragique de l’existence"
+        },
+        {
+          "debut_s": 180,
+          "titre": "À 16 ans, découvrir Camus quand on est encore croyant"
+        },
+        {
+          "debut_s": 360,
+          "titre": "Mai 68 et la perte de la foi : « Dieu cessa de m’intéresser »"
+        },
+        {
+          "debut_s": 540,
+          "titre": "Être athée : se libérer de l’espérance du paradis et de la peur de l’enfer"
+        },
+        {
+          "debut_s": 720,
+          "titre": "Épicure : pourquoi la mort n’est rien"
+        },
+        {
+          "debut_s": 900,
+          "titre": "« Nous mourrons, et ça, ce n’est pas rien » : le retour du tragique"
+        },
+        {
+          "debut_s": 1080,
+          "titre": "Mort, solitude, déception : les différentes formes du tragique"
+        },
+        {
+          "debut_s": 1260,
+          "titre": "Pourquoi la vie quotidienne peut être tragique : Tchékhov et la condition humaine"
+        },
+        {
+          "debut_s": 1440,
+          "titre": "Tragédie ou drame : pourquoi l’espoir change tout"
+        },
+        {
+          "debut_s": 1620,
+          "titre": "Camus et l’absurde : quand le désir de sens rencontre le silence du monde"
+        },
+        {
+          "debut_s": 1800,
+          "titre": "Pourquoi Camus reste essentiel : de l’absurde à l’amour de la vie"
+        },
+        {
+          "debut_s": 1980,
+          "titre": "Chercher un sens à la vie : « faire un contresens sur la vie »"
+        },
+        {
+          "debut_s": 2160,
+          "titre": "Le matérialisme d’Épicure : peut-il vraiment nous libérer de la peur ?"
+        },
+        {
+          "debut_s": 2340,
+          "titre": "Le tétrapharmakon : les quatre remèdes d’Épicure pour vivre heureux"
+        },
+        {
+          "debut_s": 2520,
+          "titre": "L’hédonisme ascétique : jouir davantage en désirant moins"
+        },
+        {
+          "debut_s": 2700,
+          "titre": "Épicure contre Lucrèce : la sagesse lumineuse face à l’angoisse de la mort"
+        },
+        {
+          "debut_s": 2880,
+          "titre": "Pourquoi Lucrèce est plus proche de nous qu’Épicure"
+        },
+        {
+          "debut_s": 3060,
+          "titre": "Sisyphe heureux : accepter le tragique et dire oui à la vie"
+        }
+      ],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "confiance",
+      "score": 8
+    },
+    {
+      "id": "BVplyteVnw8",
+      "url": "https://www.youtube.com/watch?v=BVplyteVnw8",
+      "titre_original": "The 8 Jhanas, Samadhi & Awakening: Bliss Without Drugs with Wystan Bryant-Scott",
+      "titre_sobre": "Wystan Bryant-Scott : jhanas, cessation et liberté au delà du soi",
+      "chaine": "Benjamen Duffy",
+      "chaine_id": "UCIsCwizXFbLf92KkHm2PXeg",
+      "duree_s": 4619,
+      "publiee_le": "2026-12-11",
+      "langue": "en",
+      "pilier": "interieur",
+      "categorie": "experiences",
+      "envies": [
+        "ralentir",
+        "bousculer"
+      ],
+      "energie": "moyenne",
+      "intense": false,
+      "note": "Les jhanas, états d'absorption méditative intenses décrits dans la tradition bouddhiste, racontés par un praticien qui les enseigne.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [],
+      "podcast_url": "https://open.spotify.com/show/1x21xpBXsJsszJiViBGhuT",
+      "integrable": true,
+      "source": "abonnement",
+      "score": 8
+    },
+    {
+      "id": "Zkfj4xN3cQ4",
+      "url": "https://www.youtube.com/watch?v=Zkfj4xN3cQ4",
+      "titre_original": "Seeing Before Thinking: A Conversation with Andrew Zuckerman (Ep. 506)",
+      "titre_sobre": "Andrew Zuckerman avec Sam Harris : voir avant de penser",
+      "chaine": "Sam Harris",
+      "chaine_id": "UCNAxrHudMfdzNi6NxruKPLw",
+      "duree_s": 4888,
+      "publiee_le": "2026-12-01",
+      "langue": "en",
+      "pilier": "interieur",
+      "categorie": "meditation",
+      "envies": [
+        "ralentir",
+        "ecouter"
+      ],
+      "energie": "legere",
+      "intense": false,
+      "note": "Perception, attention et regard sur la nature, avec le photographe Andrew Zuckerman.",
+      "pour_altera": null,
+      "meilleur_passage": null,
+      "chapitres": [
+        {
+          "debut_s": 0,
+          "titre": "Introduction"
+        },
+        {
+          "debut_s": 313,
+          "titre": "Photographing Nature"
+        },
+        {
+          "debut_s": 660,
+          "titre": "Animal Encounters"
+        },
+        {
+          "debut_s": 1140,
+          "titre": "Life-Size Photography"
+        },
+        {
+          "debut_s": 1380,
+          "titre": "Human Origins"
+        },
+        {
+          "debut_s": 2040,
+          "titre": "Technology and Identity"
+        },
+        {
+          "debut_s": 2190,
+          "titre": "De-Extinction"
+        },
+        {
+          "debut_s": 2460,
+          "titre": "Seeing the World"
+        },
+        {
+          "debut_s": 2820,
+          "titre": "Artificial Intelligence"
+        },
+        {
+          "debut_s": 3060,
+          "titre": "Consciousness and Connection"
+        },
+        {
+          "debut_s": 3840,
+          "titre": "Beauty and Conservation"
+        },
+        {
+          "debut_s": 4140,
+          "titre": "Beyond Human Perception"
+        }
+      ],
+      "podcast_url": null,
+      "integrable": true,
+      "source": "confiance",
+      "score": 8
+    }
+  ]
+}

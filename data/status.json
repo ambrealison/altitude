@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "ok": true,
+  "date": "2026-12-14T12:39:19Z",
+  "derniere_reussite": "2026-12-14T12:39:19Z",
+  "raison": null,
+  "edition": "2026-12-14",
+  "mode": "manuel",
+  "cout_usd": 0,
+  "cout_mensuel_projete_usd": 0,
+  "alerte_cout": false,
+  "quota_youtube": 0,
+  "jetons": {
+    "entree": 0,
+    "sortie": 0
+  },
+  "etapes": {
+    "videos": 17
+  }
+}
