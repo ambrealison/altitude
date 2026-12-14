@@ -1,7 +1,67 @@
 # Altitude
 
-Mon YouTube qui me tire vers le haut : une application installable sur iPhone qui propose, tous les trois jours, une édition finie de vidéos choisies par un curateur, à parcourir selon mon envie du moment et le temps que j'ai.
+Mon YouTube qui me tire vers le haut. Tous les trois jours, une **édition finie** de vidéos choisies par un curateur (Claude), à parcourir selon mon envie du moment et le temps que j'ai. Pas de Shorts, pas de page d'accueil algorithmique, pas de lecture automatique, pas de chiffres de popularité. Quand j'ai tout vu, l'app me le dit.
 
-Pas de Shorts, pas de page d'accueil algorithmique, pas de lecture automatique, pas de chiffres de popularité.
+App : https://ambrealison.github.io/altitude/
 
-Documentation : `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`. Le guide complet (installation sur iPhone, réglages, coûts, arrêt) est complété au fil des phases.
+## Installer sur l'iPhone
+
+Ouvre l'adresse dans Safari, touche **Partager**, puis **Sur l'écran d'accueil**, puis **Ajouter**. Procédure complète et vérifications : [docs/INSTALL_IPHONE.md](docs/INSTALL_IPHONE.md).
+
+À la première ouverture de l'app installée, saisis dans les réglages le nom de ton dépôt de données privé et ton jeton GitHub (voir [docs/SECRETS.md](docs/SECRETS.md)) : c'est ce qui envoie tes retours au pipeline et affiche ton carnet sur tous tes appareils.
+
+## Comment ça marche
+
+1. Chaque jour à 04:17 UTC, le workflow `refresh.yml` regarde la date de la dernière édition. Si elle a moins de 70 heures, il s'arrête.
+2. Sinon il collecte les vidéos récentes des chaînes de `config/sources.yaml` (flux RSS, gratuits), en découvre d'autres par recherche (`config/queries.yaml`), récupère leurs détails via l'API YouTube, applique le filtre dur (`config/filters.yaml`), puis fait noter chaque candidate par Claude selon la grille de `config/curator.md` et tes goûts appris.
+3. Un algorithme sans modèle assemble l'édition (environ 6 vidéos par pilier, contraintes de diversité), puis Claude écrit l'édito, choisit les 3 pistes et le joker.
+4. L'édition est publiée dans `data/latest.json` et le site est redéployé.
+5. Tes retours (vu, gardé, écarté, verdict, notes) partent de l'iPhone vers ton dépôt privé ; le passage suivant les lit, ajuste la confiance par chaîne et complète `gouts.md`.
+
+## Modifier ce que l'app propose
+
+| Je veux... | Fichier |
+|---|---|
+| Ajouter, retirer ou exclure une chaîne | `config/sources.yaml` (puis `npm run sources:resolve` pour trouver son identifiant) |
+| Changer les catégories ou leurs libellés | `config/categories.yaml` |
+| Changer les envies | `config/envies.yaml` |
+| Bloquer un mot-clé ou une catégorie YouTube | `config/filters.yaml` |
+| Changer la taille de l'édition, les seuils, les modèles, le budget | `config/settings.yaml` |
+| Réécrire la consigne du curateur | `config/curator.md` et `config/editorial.md` |
+| Corriger ce que le curateur a appris de moi | `gouts.md` dans le dépôt de données privé |
+
+Une modification poussée sur `main` est prise en compte au passage suivant (et redéploie l'app si elle touche `config/`).
+
+## Forcer une édition
+
+Dans GitHub : onglet **Actions**, workflow **Refresh**, **Run workflow**. Coche `force` pour publier même si la dernière édition a moins de 70 heures, ou `dry_run` pour tout faire sans publier (l'édition s'affiche alors dans le résumé du job). Depuis le terminal :
+
+    gh workflow run refresh.yml --repo ambrealison/altitude -f force=true
+    gh workflow run refresh.yml --repo ambrealison/altitude -f dry_run=true
+
+## Lire les coûts
+
+Chaque passage écrit dans `data/status.json` et dans le résumé du job : unités de quota YouTube, jetons consommés, coût estimé du passage et coût mensuel projeté. Au delà de 15 dollars par mois projetés, `alerte_cout` passe à `true` et le résumé le signale. Sans clé Anthropic, ou si l'API échoue, le pipeline publie une **édition de secours** sans modèle (chaînes prioritaires et de confiance uniquement), signalée dans l'édito.
+
+## Tout arrêter
+
+- Mettre en pause les éditions : Actions, workflow **Refresh**, menu « ... », **Disable workflow** (ou `gh workflow disable refresh.yml --repo ambrealison/altitude`).
+- Couper la dépense : supprime le secret `ANTHROPIC_API_KEY` (le pipeline passe en mode de secours) ou révoque la clé dans la console Anthropic.
+- Retirer le site : Settings, Pages, **Unpublish site**.
+- Sur l'iPhone : supprime l'icône ; les données locales partent avec.
+
+## Pour développer
+
+    npm ci
+    npm run dev            # app en local : http://localhost:5173/altitude/
+    npm run check          # lint, types, tests unitaires (dont le test anti-tirets)
+    npm run build && npm run test:e2e        # tests mobiles (viewport iPhone 15)
+    npm run screenshots    # captures dans docs/captures/
+    npm run edition0       # reconstruit l'édition 0 depuis YouTube
+
+Le pipeline en local (avec tes clés dans l'environnement du terminal, jamais dans un fichier versionné) :
+
+    npm run pipeline -- --dry-run --no-llm --data-dir <dossier-du-dépôt-privé>   # collecte et filtre, sans modèle
+    npm run pipeline -- --dry-run --data-dir <dossier-du-dépôt-privé>            # passage complet, sans publier
+
+Architecture : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Décisions : [docs/DECISIONS.md](docs/DECISIONS.md). Règles permanentes pour Claude Code : [CLAUDE.md](CLAUDE.md).
