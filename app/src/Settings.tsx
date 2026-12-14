@@ -4,7 +4,7 @@ import { datePlain, dayLong, plural } from './format.ts';
 import { IconAddHome, IconBack, IconShare } from './icons.tsx';
 import { closeOverlay, showToast } from './nav.ts';
 import { exportData, importData, setSettings, useAppState } from './store.ts';
-import { flushQueue, pullRemote, testConnection } from './sync.ts';
+import { flushQueue, pullRemote, syncConfigured, testConnection } from './sync.ts';
 
 export function InstallSteps() {
   return (
@@ -166,11 +166,13 @@ export function SettingsScreen() {
             </p>
           )}
           <p class="hint">
-            {app.queue.length > 0
-              ? `${plural(app.queue.length, 'retour', 'retours')} en attente d’envoi.`
-              : app.lastSync
-                ? `Tout est synchronisé (dernier envoi le ${datePlain(app.lastSync)}).`
-                : 'Aucun retour envoyé pour l’instant.'}
+            {app.queue.length > 0 && !syncConfigured()
+              ? `${plural(app.queue.length, 'retour', 'retours')} en attente : la synchronisation n’est pas configurée sur cet appareil. Saisis le dépôt et le jeton ci-dessus.`
+              : app.queue.length > 0
+                ? `${plural(app.queue.length, 'retour', 'retours')} en attente d’envoi.`
+                : app.lastSync
+                  ? `Tout est synchronisé (dernier envoi le ${datePlain(app.lastSync)}).`
+                  : 'Aucun retour envoyé pour l’instant.'}
             {app.syncError && app.queue.length > 0 ? ` ${app.syncError}` : ''}
           </p>
         </section>

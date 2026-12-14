@@ -69,13 +69,23 @@ async function putEvent(token: string, repo: string, e: FeedbackEvent): Promise<
   return 'retry';
 }
 
-/** Send queued events, oldest first. Stops at the first failure and keeps the rest queued. */
+/** True when a data repository and a token are set on this device. */
+export function syncConfigured(): boolean {
+  return configured() !== null;
+}
+
+/**
+ * Send queued events, oldest first, until the queue is empty: events queued while a send is in
+ * flight (a verdict right after "vu") go out in the same pass. Stops at the first failure and
+ * keeps the rest queued.
+ */
 export async function flushQueue(): Promise<void> {
   const cfg = configured();
   if (!cfg || running || !navigator.onLine) return;
   running = true;
   try {
-    for (const event of [...getState().queue]) {
+    while (getState().queue.length > 0) {
+      const event = getState().queue[0]!;
       let result: 'ok' | 'retry' | 'auth';
       try {
         result = await putEvent(cfg.token, cfg.repo, event);
