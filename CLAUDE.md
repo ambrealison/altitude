@@ -8,9 +8,16 @@ Altitude remplace YouTube pour Romain : une PWA installée sur iPhone qui propos
     npm run build          # build de production dans dist/
     npm run check          # lint (Biome), types (tsc), tests (Vitest)
     npm run test:e2e       # Playwright, viewport iPhone 15
-    npm run pipeline -- --dry-run --no-llm   # collecte sans modèle, écrit pipeline/out/candidates.json
-    npm run pipeline -- --dry-run            # passage complet sans publier
-    npm run sources:resolve                  # handles YouTube -> channel_id
+    npm run pipeline -- --dry-run --no-llm --data-dir <dépôt privé local>   # collecte sans modèle, pipeline/out/candidates.json
+    npm run pipeline -- --dry-run --data-dir <dépôt privé local>            # passage complet sans publier
+    npm run sources:resolve                  # handles YouTube -> channel_id (--web : sans clé, à confirmer)
+    npm run library:propose / library:apply  # bibliothèque : propositions puis validation par Romain
+    npm run import:subscriptions -- f.csv    # abonnements Takeout -> a_classer
+    npm run edition0                         # reconstruit l'édition 0 (API YouTube si la clé existe)
+    npm run screenshots                      # captures iPhone 15 dans docs/captures
+    E2E_NETWORK=1 npm run test:e2e           # vrai lecteur YouTube (son coupé), vérifie l'absence d'erreur 153
+
+Avant de pousser, vérifier l'arbre commité et pas seulement le dossier de travail : `npm run check`, `npm run typecheck` (trois tsconfig : app, node, e2e), `npm run build && npm run test:e2e`.
 
 ## Architecture
 
@@ -32,4 +39,6 @@ Altitude remplace YouTube pour Romain : une PWA installée sur iPhone qui propos
 - **Langue** : interface en français avec tutoiement ; code, noms techniques et commentaires en anglais ; documentation pour Romain en français.
 - **Sobriété** : moins de 100 Ko de JS compressé pour l'app (hors lecteur YouTube), pas de tracking, pas de police depuis un CDN, toute nouvelle dépendance justifiée dans `docs/DECISIONS.md`.
 - **Décisions** : une ligne par décision dans `docs/DECISIONS.md`, avec la raison.
+- **Son** : ne jamais lancer de lecture audible pendant un test ; le vrai lecteur ne se teste que dans Playwright avec `--mute-audio`.
+- **Abonnements** : `docs/ABONNEMENTS_A_CLASSER.md` est ignoré par git (liste personnelle).
 - **Phases** : à la fin de chaque phase, tests verts, commit, push, compte rendu de 5 lignes.
