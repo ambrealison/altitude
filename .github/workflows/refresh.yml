@@ -45,6 +45,31 @@ jobs:
         with:
           ref: main
 
+      # Says whether each secret is empty or well formed, never its value.
+      - name: Vérification des secrets
+        env:
+          S_YOUTUBE: ${{ secrets.YOUTUBE_API_KEY }}
+          S_DATA_REPO: ${{ secrets.DATA_REPO }}
+          S_DATA_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          S_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          S_TERMS: ${{ secrets.CONFIDENTIAL_TERMS }}
+        run: |
+          check() {
+            local name="$1" value prefix="$3"
+            value="$(printf '%s' "$2" | tr -d '[:space:]')"
+            if [ -z "$value" ]; then state="absent ou vide"
+            elif [ -n "$prefix" ] && [ "${value#"$prefix"}" = "$value" ]; then state="présent, format inattendu (devrait commencer par $prefix)"
+            else state="présent"; fi
+            echo "$name : $state"
+            echo "- \`$name\` : $state" >> "$GITHUB_STEP_SUMMARY"
+          }
+          echo "### Secrets" >> "$GITHUB_STEP_SUMMARY"
+          check YOUTUBE_API_KEY "$S_YOUTUBE" "AIza"
+          check DATA_REPO "$S_DATA_REPO" ""
+          check DATA_REPO_TOKEN "$S_DATA_TOKEN" "github_pat_"
+          check CLAUDE_CODE_OAUTH_TOKEN "$S_CLAUDE" "sk-ant-oat"
+          check CONFIDENTIAL_TERMS "$S_TERMS" ""
+
       - name: Dépôt de données privé
         if: env.HAS_DATA_REPO == 'true'
         uses: actions/checkout@v7
