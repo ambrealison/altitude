@@ -278,7 +278,10 @@ describe('claude CLI results', () => {
     );
     const { runner, calls } = fakeRunner([notLogged, notLogged, notLogged, notLogged]);
     const journal = quiet();
-    const c = createCliModelCall(new CostTracker(cfg().settings.tarifs_usd_par_mtok), journal, { runner, timeoutMs: 300_000 });
+    const c = createCliModelCall(new CostTracker(cfg().settings.tarifs_usd_par_mtok), journal, {
+      runner,
+      timeoutMs: 300_000,
+    });
     const cands = Array.from({ length: 40 }, (_, i) => candidate({ id: vid(i) }));
     await expect(
       curate(cands, { cfg: cfg(), confidentialTerms: [], call: c, gouts: '', journal }),
