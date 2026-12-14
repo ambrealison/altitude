@@ -32,9 +32,20 @@ Ouvre l'adresse dans Safari, touche **Partager**, puis **Sur l'écran d'accueil*
 
 Une modification poussée sur `main` est prise en compte au passage suivant (et redéploie l'app si elle touche `config/`).
 
+## Importer mes abonnements YouTube
+
+1. Ouvre https://takeout.google.com avec ton compte Google.
+2. Clique sur « Tout désélectionner », puis coche seulement « YouTube et YouTube Music ».
+3. Clique sur « Toutes les données YouTube sont incluses », « Tout désélectionner », puis coche seulement « abonnements ».
+4. « Étape suivante », garde « Exporter une fois » et le format .zip, puis « Créer une exportation ».
+5. Télécharge l'archive reçue par e-mail et décompresse-la : le fichier est `Takeout/YouTube et YouTube Music/abonnements/abonnements.csv`.
+6. Dans le dossier du projet : `npm run import:subscriptions -- "chemin/vers/abonnements.csv"`.
+
+Chaque chaîne absente de `config/sources.yaml` y est ajoutée en `a_classer` (jamais utilisée tant que tu ne l'as pas classée) et une proposition de classement est écrite dans `docs/ABONNEMENTS_A_CLASSER.md`. Ce fichier liste tes abonnements : il reste en local, ne le pousse pas dans ce dépôt public si tu ne veux pas les montrer.
+
 ## Forcer une édition
 
-Dans GitHub : onglet **Actions**, workflow **Refresh**, **Run workflow**. Coche `force` pour publier même si la dernière édition a moins de 70 heures, ou `dry_run` pour tout faire sans publier (l'édition s'affiche alors dans le résumé du job). Depuis le terminal :
+Dans GitHub : onglet **Actions**, workflow **Rafraîchissement**, **Run workflow**. Coche `force` pour publier même si la dernière édition a moins de 70 heures, ou `dry_run` pour tout faire sans publier (l'édition s'affiche alors dans le résumé du job). Depuis le terminal :
 
     gh workflow run refresh.yml --repo ambrealison/altitude -f force=true
     gh workflow run refresh.yml --repo ambrealison/altitude -f dry_run=true
@@ -45,7 +56,7 @@ Chaque passage écrit dans `data/status.json` et dans le résumé du job : unit�
 
 ## Tout arrêter
 
-- Mettre en pause les éditions : Actions, workflow **Refresh**, menu « ... », **Disable workflow** (ou `gh workflow disable refresh.yml --repo ambrealison/altitude`).
+- Mettre en pause les éditions : Actions, workflow **Rafraîchissement**, menu « ... », **Disable workflow** (ou `gh workflow disable refresh.yml --repo ambrealison/altitude`).
 - Couper la dépense : supprime le secret `ANTHROPIC_API_KEY` (le pipeline passe en mode de secours) ou révoque la clé dans la console Anthropic.
 - Retirer le site : Settings, Pages, **Unpublish site**.
 - Sur l'iPhone : supprime l'icône ; les données locales partent avec.

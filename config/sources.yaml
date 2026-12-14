@@ -5,533 +5,536 @@
 #   Les handles ci-dessous sont des propositions à vérifier : les échecs vont dans
 #   docs/SOURCES_A_VERIFIER.md.
 # filtre : règle de sélection des épisodes, transmise au curateur.
+# channel_id et verifie : écrits par `npm run sources:resolve`. verifie : api (confirmé par
+#   l'API), web (lu sur la page publique, à confirmer par l'API), edition (repris d'une vidéo
+#   déjà publiée), takeout (import des abonnements).
 
 sources:
   # Priorité, pilier impact
-  - {
-      nom: Ambitious Impact,
-      handle: "@AmbitiousImpact",
-      niveau: priorite,
-      pilier: impact,
-      categories: [ea],
-      langue: en,
-      note: "Surtout des formats de 3 à 6 minutes, presque toujours filtrés par la durée.",
-    }
-  - {
-      nom: The Good Food Institute,
-      handle: "@GoodFoodInstitute",
-      niveau: priorite,
-      pilier: impact,
-      categories: [proteines, distribution],
-      langue: en,
-    }
-  - {
-      nom: ProVeg International,
-      handle: "@ProVegInternational",
-      niveau: priorite,
-      pilier: impact,
-      categories: [proteines, distribution],
-      langue: en,
-    }
-  - {
-      nom: The Humane League,
-      handle: "@TheHumaneLeague",
-      niveau: priorite,
-      pilier: impact,
-      categories: [elevage],
-      langue: en,
-    }
-  - {
-      nom: Faunalytics,
-      handle: "@Faunalytics",
-      niveau: priorite,
-      pilier: impact,
-      categories: [elevage],
-      langue: en,
-    }
-  - {
-      nom: Animal Charity Evaluators,
-      handle: "@AnimalCharityEvaluators",
-      niveau: priorite,
-      pilier: impact,
-      categories: [elevage, ea],
-      langue: en,
-    }
-  - {
-      nom: Compassion in World Farming,
-      handle: "@ciwf",
-      niveau: priorite,
-      pilier: impact,
-      categories: [elevage],
-      langue: en,
-    }
-  - {
-      nom: Sentientism,
-      handle: "@Sentientism",
-      niveau: priorite,
-      pilier: impact,
-      categories: [elevage],
-      langue: en,
-    }
-  - {
-      nom: EIT Food,
-      handle: "@EITFood",
-      niveau: priorite,
-      pilier: impact,
-      categories: [proteines, distribution],
-      langue: en,
-    }
-  - {
-      nom: EAT Forum,
-      handle: "@EATForum",
-      niveau: priorite,
-      pilier: impact,
-      categories: [distribution],
-      langue: en,
-    }
-  - {
-      nom: Planet A (DW),
-      handle: "@DWPlanetA",
-      niveau: priorite,
-      pilier: impact,
-      categories: [distribution],
-      langue: en,
-      filtre: "Seulement alimentation, agriculture et climat.",
-      note: "Chaîne de DW, à vérifier.",
-    }
-  - {
-      nom: "80,000 Hours",
-      handle: "@eightythousandhours",
-      niveau: priorite,
-      pilier: impact,
-      categories: [ea, elevage, ia],
-      langue: en,
-      filtre: "Pilier impact pour les épisodes animaux, impact et carrière à impact ; pilier monde pour l'IA.",
-    }
-  - {
-      nom: Moral Ambition,
-      handle: "@MoralAmbition",
-      niveau: priorite,
-      pilier: impact,
-      categories: [ea],
-      langue: en,
-    }
-  - {
-      nom: Rutger Bregman,
-      handle: "@RutgerBregman",
-      niveau: priorite,
-      pilier: impact,
-      categories: [ea],
-      langue: en,
-    }
-  - {
-      nom: Founders Pledge,
-      handle: "@FoundersPledge",
-      niveau: priorite,
-      pilier: impact,
-      categories: [ea],
-      langue: en,
-    }
-  - {
-      nom: Centre for Effective Altruism,
-      handle: "@EffectiveAltruismVideos",
-      niveau: priorite,
-      pilier: impact,
-      categories: [ea],
-      langue: en,
-    }
-  - {
-      nom: Peter Singer,
-      handle: "@PeterSinger",
-      niveau: priorite,
-      pilier: impact,
-      categories: [elevage, ea],
-      langue: en,
-    }
-  - {
-      nom: Altruisme Efficace France,
-      handle: "@AltruismeEfficaceFrance",
-      niveau: priorite,
-      pilier: impact,
-      categories: [ea],
-      langue: fr,
-    }
+  - nom: Ambitious Impact
+    handle: "@AmbitiousImpact"
+    niveau: priorite
+    pilier: impact
+    categories: [ea]
+    langue: en
+    note: "Surtout des formats de 3 à 6 minutes, presque toujours filtrés par la durée."
+    channel_id: UC1FtyNMLLl8_0QIj8xB7ycw
+    verifie: web
+  - nom: The Good Food Institute
+    handle: "@GoodFoodInstitute"
+    niveau: priorite
+    pilier: impact
+    categories: [proteines, distribution]
+    langue: en
+    channel_id: UCOGnJbUSyBdSfAfFg7ZucPA
+    verifie: edition
+  - nom: ProVeg International
+    handle: "@ProVegInternational"
+    niveau: priorite
+    pilier: impact
+    categories: [proteines, distribution]
+    langue: en
+    channel_id: UCwSTjgcSbQDUlqCbNf4UrHQ
+    verifie: web
+  - nom: The Humane League
+    handle: "@TheHumaneLeague"
+    niveau: priorite
+    pilier: impact
+    categories: [elevage]
+    langue: en
+    channel_id: UCgvSTjz78hnQjXC_KL-GE0g
+    verifie: web
+  - nom: Faunalytics
+    handle: "@Faunalytics"
+    niveau: priorite
+    pilier: impact
+    categories: [elevage]
+    langue: en
+    channel_id: UChqxW8NQHth--XJj6aTTS2w
+    verifie: web
+  - nom: Animal Charity Evaluators
+    handle: "@AnimalCharityEvaluators"
+    niveau: priorite
+    pilier: impact
+    categories: [elevage, ea]
+    langue: en
+    channel_id: UCcSJ3U55vZDGRQ5bc6OVMaQ
+    verifie: web
+  - nom: Compassion in World Farming
+    handle: "@ciwf"
+    niveau: priorite
+    pilier: impact
+    categories: [elevage]
+    langue: en
+    channel_id: UCqPnYuCCQg2NnDCah7ctKDw
+    verifie: web
+  - nom: Sentientism
+    handle: "@Sentientism"
+    niveau: priorite
+    pilier: impact
+    categories: [elevage]
+    langue: en
+    channel_id: UCMfzOpbOeXRhZBXYRHkpPEg
+    verifie: web
+  - nom: EIT Food
+    handle: "@EITFood"
+    niveau: priorite
+    pilier: impact
+    categories: [proteines, distribution]
+    langue: en
+    channel_id: UCwRtNjyVEL8eZt8fdxfENJQ
+    verifie: web
+  - nom: EAT Forum
+    handle: "@EATForum"
+    niveau: priorite
+    pilier: impact
+    categories: [distribution]
+    langue: en
+    channel_id: UCnBCSoFFb-HzmOJIjFh3dvw
+    verifie: web
+  - nom: Planet A (DW)
+    handle: "@DWPlanetA"
+    niveau: priorite
+    pilier: impact
+    categories: [distribution]
+    langue: en
+    filtre: "Seulement alimentation, agriculture et climat."
+    note: "Chaîne de DW, à vérifier."
+    channel_id: UCb72Gn5LXaLEcsOuPKGfQOg
+    verifie: web
+  - nom: "80,000 Hours"
+    handle: "@eightythousandhours"
+    niveau: priorite
+    pilier: impact
+    categories: [ea, elevage, ia]
+    langue: en
+    filtre: "Pilier impact pour les épisodes animaux, impact et carrière à impact ; pilier monde pour l'IA."
+    channel_id: UCafjal1QYJ3rb0Y9xZk1Ezg
+    verifie: web
+  - nom: Moral Ambition
+    handle: "@MoralAmbition"
+    niveau: priorite
+    pilier: impact
+    categories: [ea]
+    langue: en
+    channel_id: UC8pLpzMwyQrIaZpgwYcC8vA
+    verifie: web
+  - nom: Rutger Bregman
+    handle: "@RutgerBregman"
+    niveau: priorite
+    pilier: impact
+    categories: [ea]
+    langue: en
+  - nom: Founders Pledge
+    handle: "@FoundersPledge"
+    niveau: priorite
+    pilier: impact
+    categories: [ea]
+    langue: en
+  - nom: Centre for Effective Altruism
+    handle: "@EffectiveAltruismVideos"
+    niveau: priorite
+    pilier: impact
+    categories: [ea]
+    langue: en
+  - nom: Peter Singer
+    handle: "@PeterSinger"
+    niveau: priorite
+    pilier: impact
+    categories: [elevage, ea]
+    langue: en
+    channel_id: UC20JvMah3yzx8SthM5OOCzA
+    verifie: edition
+  - nom: Altruisme Efficace France
+    handle: "@AltruismeEfficaceFrance"
+    niveau: priorite
+    pilier: impact
+    categories: [ea]
+    langue: fr
+    channel_id: UChY4ssLjvhnQivP1FCmwNTw
+    verifie: web
 
   # Confiance, pilier impact, avec filtre
-  - {
-      nom: Génération Do It Yourself,
-      handle: "@GDIY",
-      niveau: confiance,
-      pilier: impact,
-      categories: [distribution],
-      langue: fr,
-      filtre: "Seulement les épisodes distribution, alimentation, agriculture.",
-    }
-  - {
-      nom: The Shift Project,
-      handle: "@TheShiftProject",
-      niveau: confiance,
-      pilier: impact,
-      categories: [distribution],
-      langue: fr,
-      filtre: "Seulement alimentation et agriculture.",
-    }
+  - nom: Génération Do It Yourself
+    handle: "@GDIY"
+    niveau: confiance
+    pilier: impact
+    categories: [distribution]
+    langue: fr
+    filtre: "Seulement les épisodes distribution, alimentation, agriculture."
+    channel_id: UCQ1ffXBtmuSbSxmaM363-eA
+    verifie: edition
+  - nom: The Shift Project
+    handle: "@TheShiftProject"
+    niveau: confiance
+    pilier: impact
+    categories: [distribution]
+    langue: fr
+    filtre: "Seulement alimentation et agriculture."
+    channel_id: UCqDRFshFHMifNmq4AQJQ5iw
+    verifie: web
 
   # Confiance, pilier monde
-  - {
-      nom: Dwarkesh Patel,
-      handle: "@DwarkeshPatel",
-      niveau: confiance,
-      pilier: monde,
-      categories: [ia, conversations],
-      langue: en,
-    }
-  - {
-      nom: Lex Fridman,
-      handle: "@lexfridman",
-      niveau: confiance,
-      pilier: monde,
-      categories: [conversations, ia],
-      langue: en,
-      filtre: "Épisodes complets uniquement, jamais d'extraits.",
-    }
-  - {
-      nom: Conversations with Tyler,
-      handle: "@ConversationswithTyler",
-      niveau: confiance,
-      pilier: monde,
-      categories: [conversations],
-      langue: en,
-    }
-  - {
-      nom: Sean Carroll (Mindscape),
-      handle: "@seancarroll",
-      niveau: confiance,
-      pilier: monde,
-      categories: [fond, conversations],
-      langue: en,
-    }
-  - {
-      nom: AI Explained,
-      handle: "@aiexplained-official",
-      niveau: confiance,
-      pilier: monde,
-      categories: [ia],
-      langue: en,
-    }
-  - {
-      nom: Anthropic,
-      handle: "@anthropic-ai",
-      niveau: confiance,
-      pilier: monde,
-      categories: [ia],
-      langue: en,
-    }
-  - {
-      nom: Google DeepMind,
-      handle: "@googledeepmind",
-      niveau: confiance,
-      pilier: monde,
-      categories: [ia],
-      langue: en,
-    }
-  - {
-      nom: METR,
-      handle: "@METR_Evals",
-      niveau: confiance,
-      pilier: monde,
-      categories: [ia],
-      langue: en,
-      note: "S'ils ont une chaîne.",
-    }
-  - {
-      nom: Epoch AI,
-      handle: "@EpochAIResearch",
-      niveau: confiance,
-      pilier: monde,
-      categories: [ia],
-      langue: en,
-      note: "S'ils ont une chaîne.",
-    }
-  - {
-      nom: The Cognitive Revolution,
-      handle: "@CognitiveRevolutionPodcast",
-      niveau: confiance,
-      pilier: monde,
-      categories: [ia],
-      langue: en,
-      filtre: "Sélectif : seulement les épisodes de fond.",
-    }
-  - {
-      nom: "Lenny's Podcast",
-      handle: "@LennysPodcast",
-      niveau: confiance,
-      pilier: monde,
-      categories: [batisseurs],
-      langue: en,
-    }
-  - {
-      nom: David Senra,
-      handle: "@DavidSenra",
-      niveau: confiance,
-      pilier: monde,
-      categories: [batisseurs],
-      langue: en,
-      filtre: "Sélectif.",
-    }
-  - {
-      nom: Acquired,
-      handle: "@AcquiredFM",
-      niveau: confiance,
-      pilier: monde,
-      categories: [batisseurs],
-      langue: en,
-    }
-  - {
-      nom: Y Combinator,
-      handle: "@ycombinator",
-      niveau: confiance,
-      pilier: monde,
-      categories: [batisseurs],
-      langue: en,
-      filtre: "Sélectif : pas de conseils de croissance à tout prix.",
-    }
-  - {
-      nom: Big Think,
-      handle: "@bigthink",
-      niveau: confiance,
-      pilier: monde,
-      categories: [fond],
-      langue: en,
-      filtre: "Formats longs uniquement.",
-    }
-  - {
-      nom: "Alex O'Connor",
-      handle: "@CosmicSkeptic",
-      niveau: confiance,
-      pilier: monde,
-      categories: [conversations, fond],
-      langue: en,
-    }
-  - {
-      nom: Yuval Noah Harari,
-      handle: "@YuvalNoahHarari",
-      niveau: confiance,
-      pilier: monde,
-      categories: [fond],
-      langue: en,
-    }
-  - {
-      nom: France Culture,
-      handle: "@franceculture",
-      niveau: confiance,
-      pilier: monde,
-      categories: [fond],
-      langue: fr,
-      filtre: "Seulement philosophie et sciences.",
-    }
+  - nom: Dwarkesh Patel
+    handle: "@DwarkeshPatel"
+    niveau: confiance
+    pilier: monde
+    categories: [ia, conversations]
+    langue: en
+    channel_id: UCXl4i9dYBrFOabk0xGmbkRA
+    verifie: web
+  - nom: Lex Fridman
+    handle: "@lexfridman"
+    niveau: confiance
+    pilier: monde
+    categories: [conversations, ia]
+    langue: en
+    filtre: "Épisodes complets uniquement, jamais d'extraits."
+    channel_id: UCSHZKyawb77ixDdsGog4iWA
+    verifie: web
+  - nom: Conversations with Tyler
+    handle: "@ConversationswithTyler"
+    niveau: confiance
+    pilier: monde
+    categories: [conversations]
+    langue: en
+    channel_id: UC_AnpBvnhXTcipgGEHLWoOg
+    verifie: edition
+  - nom: Sean Carroll (Mindscape)
+    handle: "@seancarroll"
+    niveau: confiance
+    pilier: monde
+    categories: [fond, conversations]
+    langue: en
+    channel_id: UCRhV1rWIpm_pU19bBm_2RXw
+    verifie: web
+  - nom: AI Explained
+    handle: "@aiexplained-official"
+    niveau: confiance
+    pilier: monde
+    categories: [ia]
+    langue: en
+    channel_id: UCNJ1Ymd5yFuUPtn21xtRbbw
+    verifie: web
+  - nom: Anthropic
+    handle: "@anthropic-ai"
+    niveau: confiance
+    pilier: monde
+    categories: [ia]
+    langue: en
+    channel_id: UCrDwWp7EBBv4NwvScIpBDOA
+    verifie: web
+  - nom: Google DeepMind
+    handle: "@googledeepmind"
+    niveau: confiance
+    pilier: monde
+    categories: [ia]
+    langue: en
+    channel_id: UCP7jMXSY2xbc3KCAE0MHQ-A
+    verifie: web
+  - nom: METR
+    handle: "@METR_Evals"
+    niveau: confiance
+    pilier: monde
+    categories: [ia]
+    langue: en
+    note: "S'ils ont une chaîne."
+    channel_id: UC2M-vHwEX5eQ0wFq5eB4E4A
+    verifie: web
+  - nom: Epoch AI
+    handle: "@EpochAIResearch"
+    niveau: confiance
+    pilier: monde
+    categories: [ia]
+    langue: en
+    note: "S'ils ont une chaîne."
+  - nom: The Cognitive Revolution
+    handle: "@CognitiveRevolutionPodcast"
+    niveau: confiance
+    pilier: monde
+    categories: [ia]
+    langue: en
+    filtre: "Sélectif : seulement les épisodes de fond."
+    channel_id: UCjNRVMBVI30Sak_p6HRWhIA
+    verifie: web
+  - nom: "Lenny's Podcast"
+    handle: "@LennysPodcast"
+    niveau: confiance
+    pilier: monde
+    categories: [batisseurs]
+    langue: en
+    channel_id: UC6t1O76G0jYXOAoYCm153dA
+    verifie: web
+  - nom: David Senra
+    handle: "@DavidSenra"
+    niveau: confiance
+    pilier: monde
+    categories: [batisseurs]
+    langue: en
+    filtre: "Sélectif."
+    channel_id: UCy2FPslt0LLPsIV0iukvHpQ
+    verifie: web
+  - nom: Acquired
+    handle: "@AcquiredFM"
+    niveau: confiance
+    pilier: monde
+    categories: [batisseurs]
+    langue: en
+    channel_id: UCyFqFYfTW2VoIQKylJ04Rtw
+    verifie: web
+  - nom: Y Combinator
+    handle: "@ycombinator"
+    niveau: confiance
+    pilier: monde
+    categories: [batisseurs]
+    langue: en
+    filtre: "Sélectif : pas de conseils de croissance à tout prix."
+    channel_id: UCcefcZRL2oaA_uBNeo5UOWg
+    verifie: web
+  - nom: Big Think
+    handle: "@bigthink"
+    niveau: confiance
+    pilier: monde
+    categories: [fond]
+    langue: en
+    filtre: "Formats longs uniquement."
+    channel_id: UCvQECJukTDE2i6aCoMnS-Vg
+    verifie: web
+  - nom: "Alex O'Connor"
+    handle: "@CosmicSkeptic"
+    niveau: confiance
+    pilier: monde
+    categories: [conversations, fond]
+    langue: en
+    channel_id: UC7kIy8fZavEni8Gzl8NLjOQ
+    verifie: web
+  - nom: Yuval Noah Harari
+    handle: "@YuvalNoahHarari"
+    niveau: confiance
+    pilier: monde
+    categories: [fond]
+    langue: en
+    channel_id: UC2m77KGMIKZCD0Kw35-4shQ
+    verifie: web
+  - nom: France Culture
+    handle: "@franceculture"
+    niveau: confiance
+    pilier: monde
+    categories: [fond]
+    langue: fr
+    filtre: "Seulement philosophie et sciences."
+    channel_id: UCd5DKToXYTKAQ6khzewww2g
+    verifie: edition
 
   # Confiance, pilier interieur
-  - {
-      nom: Sam Harris,
-      handle: "@samharrisorg",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [meditation],
-      langue: en,
-    }
-  - {
-      nom: Waking Up,
-      handle: "@wakingupapp",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [meditation],
-      langue: en,
-    }
-  - {
-      nom: Matthieu Ricard,
-      handle: "@MatthieuRicard",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [compassion, meditation],
-      langue: fr,
-    }
-  - {
-      nom: Yongey Mingyur Rinpoche,
-      handle: "@MingyurRinpoche",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [meditation],
-      langue: en,
-    }
-  - {
-      nom: Ten Percent Happier,
-      handle: "@TenPercentHappier",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [meditation],
-      langue: en,
-      filtre: "Sélectif : enseignants de haut niveau uniquement.",
-    }
-  - {
-      nom: Deconstructing Yourself (Michael Taft),
-      handle: "@DeconstructingYourself",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [meditation, experiences],
-      langue: en,
-    }
-  - {
-      nom: Shinzen Young,
-      handle: "@ShinzenYoung",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [meditation],
-      langue: en,
-    }
-  - {
-      nom: Loch Kelly,
-      handle: "@LochKelly",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [meditation],
-      langue: en,
-    }
-  - {
-      nom: Hermes Amāra Foundation (Rob Burbea),
-      handle: "@HermesAmaraFoundation",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [experiences, meditation],
-      langue: en,
-    }
-  - {
-      nom: Leigh Brasington,
-      handle: "@LeighBrasington",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [experiences],
-      langue: en,
-    }
-  - {
-      nom: Jhourney,
-      handle: "@jhourney",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [experiences],
-      langue: en,
-    }
-  - {
-      nom: Tara Brach,
-      handle: "@TaraBrach",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [compassion],
-      langue: en,
-    }
-  - {
-      nom: Compassion Institute (Thupten Jinpa),
-      handle: "@CompassionInstitute",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [compassion],
-      langue: en,
-    }
-  - {
-      nom: Stephen Batchelor,
-      handle: "@StephenBatchelor",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [sagesse, meditation],
-      langue: en,
-    }
-  - {
-      nom: Christophe André,
-      handle: "@ChristopheAndre",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [meditation],
-      langue: fr,
-    }
-  - {
-      nom: John Vervaeke,
-      handle: "@johnvervaeke",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [sagesse, metamoderne],
-      langue: en,
-    }
-  - {
-      nom: Iain McGilchrist,
-      handle: "@DrIainMcGilchrist",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [sagesse, metamoderne],
-      langue: en,
-    }
-  - {
-      nom: Metamoderna (Hanzi Freinacht),
-      handle: "@Metamoderna",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [metamoderne],
-      langue: en,
-    }
-  - {
-      nom: Brendan Graham Dempsey,
-      handle: "@BrendanGrahamDempsey",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [metamoderne],
-      langue: en,
-    }
-  - {
-      nom: Perspectiva (Jonathan Rowson),
-      handle: "@PerspectivaSociety",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [metamoderne],
-      langue: en,
-    }
-  - {
-      nom: Nate Hagens (The Great Simplification),
-      handle: "@thegreatsimplification",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [metamoderne],
-      langue: en,
-      filtre: "Épisodes sur le sens, la culture et les transitions intérieures.",
-    }
-  - {
-      nom: The Stoa (Peter Limberg),
-      handle: "@TheStoa",
-      niveau: confiance,
-      pilier: interieur,
-      categories: [metamoderne],
-      langue: en,
-    }
+  - nom: Sam Harris
+    handle: "@samharrisorg"
+    niveau: confiance
+    pilier: interieur
+    categories: [meditation]
+    langue: en
+    channel_id: UCNAxrHudMfdzNi6NxruKPLw
+    verifie: web
+  - nom: Waking Up
+    handle: "@wakingupapp"
+    niveau: confiance
+    pilier: interieur
+    categories: [meditation]
+    langue: en
+    channel_id: UCN4e9U07Oo_eEe0UoWtVQqw
+    verifie: web
+  - nom: Matthieu Ricard
+    handle: "@MatthieuRicard"
+    niveau: confiance
+    pilier: interieur
+    categories: [compassion, meditation]
+    langue: fr
+  - nom: Yongey Mingyur Rinpoche
+    handle: "@MingyurRinpoche"
+    niveau: confiance
+    pilier: interieur
+    categories: [meditation]
+    langue: en
+    channel_id: UCv-oUk8x6SGHMOLrCMDNrsw
+    verifie: web
+  - nom: Ten Percent Happier
+    handle: "@TenPercentHappier"
+    niveau: confiance
+    pilier: interieur
+    categories: [meditation]
+    langue: en
+    filtre: "Sélectif : enseignants de haut niveau uniquement."
+    channel_id: UCb3AWCFuxotrXmgqUHQdwyg
+    verifie: web
+  - nom: Deconstructing Yourself (Michael Taft)
+    handle: "@DeconstructingYourself"
+    niveau: confiance
+    pilier: interieur
+    categories: [meditation, experiences]
+    langue: en
+  - nom: Shinzen Young
+    handle: "@ShinzenYoung"
+    niveau: confiance
+    pilier: interieur
+    categories: [meditation]
+    langue: en
+    channel_id: UCIy7Koo2E-6Aj1Jw218zCaA
+    verifie: web
+  - nom: Loch Kelly
+    handle: "@LochKelly"
+    niveau: confiance
+    pilier: interieur
+    categories: [meditation]
+    langue: en
+    channel_id: UCQTlKxfVk5o6B5SvbvYdSZQ
+    verifie: web
+  - nom: Hermes Amāra Foundation (Rob Burbea)
+    handle: "@HermesAmaraFoundation"
+    niveau: confiance
+    pilier: interieur
+    categories: [experiences, meditation]
+    langue: en
+  - nom: Leigh Brasington
+    handle: "@LeighBrasington"
+    niveau: confiance
+    pilier: interieur
+    categories: [experiences]
+    langue: en
+  - nom: Jhourney
+    handle: "@jhourney"
+    niveau: confiance
+    pilier: interieur
+    categories: [experiences]
+    langue: en
+  - nom: Tara Brach
+    handle: "@TaraBrach"
+    niveau: confiance
+    pilier: interieur
+    categories: [compassion]
+    langue: en
+    channel_id: UCE3E-d8dUieqIbKYIO5-pFg
+    verifie: web
+  - nom: Compassion Institute (Thupten Jinpa)
+    handle: "@CompassionInstitute"
+    niveau: confiance
+    pilier: interieur
+    categories: [compassion]
+    langue: en
+    channel_id: UCOF9iJYte9dpcHpJfTlenEA
+    verifie: web
+  - nom: Stephen Batchelor
+    handle: "@StephenBatchelor"
+    niveau: confiance
+    pilier: interieur
+    categories: [sagesse, meditation]
+    langue: en
+  - nom: Christophe André
+    handle: "@ChristopheAndre"
+    niveau: confiance
+    pilier: interieur
+    categories: [meditation]
+    langue: fr
+  - nom: John Vervaeke
+    handle: "@johnvervaeke"
+    niveau: confiance
+    pilier: interieur
+    categories: [sagesse, metamoderne]
+    langue: en
+    channel_id: UCpqDUjTsof-kTNpnyWper_Q
+    verifie: web
+  - nom: Iain McGilchrist
+    handle: "@DrIainMcGilchrist"
+    niveau: confiance
+    pilier: interieur
+    categories: [sagesse, metamoderne]
+    langue: en
+    channel_id: UCW0LCKUFTTtgitH33Mx6u-A
+    verifie: web
+  - nom: Metamoderna (Hanzi Freinacht)
+    handle: "@Metamoderna"
+    niveau: confiance
+    pilier: interieur
+    categories: [metamoderne]
+    langue: en
+  - nom: Brendan Graham Dempsey
+    handle: "@BrendanGrahamDempsey"
+    niveau: confiance
+    pilier: interieur
+    categories: [metamoderne]
+    langue: en
+    channel_id: UCQVu0qDJFHn9uN5p2bUx7oQ
+    verifie: web
+  - nom: Perspectiva (Jonathan Rowson)
+    handle: "@PerspectivaSociety"
+    niveau: confiance
+    pilier: interieur
+    categories: [metamoderne]
+    langue: en
+  - nom: Nate Hagens (The Great Simplification)
+    handle: "@thegreatsimplification"
+    niveau: confiance
+    pilier: interieur
+    categories: [metamoderne]
+    langue: en
+    filtre: "Épisodes sur le sens, la culture et les transitions intérieures."
+    channel_id: UCWJOjGOpN8oSVr_OoJLzk9g
+    verifie: web
+  - nom: The Stoa (Peter Limberg)
+    handle: "@TheStoa"
+    niveau: confiance
+    pilier: interieur
+    categories: [metamoderne]
+    langue: en
+    channel_id: UCfI5jzpoUbwP4wkmQ6ZNqbA
+    verifie: web
 
   # Abonnements déjà connus (édition 0)
-  - {
-      nom: Benjamen Duffy,
-      handle: null,
-      niveau: abonnement,
-      pilier: interieur,
-      categories: [experiences],
-      langue: en,
-    }
+  - nom: Benjamen Duffy
+    handle: null
+    niveau: abonnement
+    pilier: interieur
+    categories: [experiences]
+    langue: en
+    channel_id: UCIsCwizXFbLf92KkHm2PXeg
+    verifie: edition
 
   # Exclues (choix par défaut, modifiables)
-  - {
-      nom: Blitzstream,
-      handle: "@Blitzstream",
-      niveau: exclue,
-      note: "Toutes les déclinaisons Blitzstream sont aussi exclues par motif (filters.yaml).",
-    }
-  - { nom: The Diary Of A CEO, handle: "@TheDiaryOfACEO", niveau: exclue }
-  - { nom: Jay Shetty Podcast, handle: "@JayShettyPodcast", niveau: exclue }
-  - { nom: Tom Bilyeu, handle: "@TomBilyeu", niveau: exclue }
-  - { nom: Doom Debates, handle: "@DoomDebates", niveau: exclue }
-  - { nom: The AI Risk Network, handle: "@TheAIRiskNetwork", niveau: exclue }
-  - { nom: Lex Clips, handle: "@LexClips", niveau: exclue }
-  - { nom: Nate Herk (AI Automation), handle: "@nateherk", niveau: exclue }
+  - nom: Blitzstream
+    handle: "@Blitzstream"
+    niveau: exclue
+    note: "Toutes les déclinaisons Blitzstream sont aussi exclues par motif (filters.yaml)."
+    channel_id: UCIPwwpJe1Vimoeqc4nKs4Kw
+    verifie: web
+  - nom: The Diary Of A CEO
+    handle: "@TheDiaryOfACEO"
+    niveau: exclue
+    channel_id: UCGq-a57w-aPwyi3pW7XLiHw
+    verifie: web
+  - nom: Jay Shetty Podcast
+    handle: "@JayShettyPodcast"
+    niveau: exclue
+  - nom: Tom Bilyeu
+    handle: "@TomBilyeu"
+    niveau: exclue
+    channel_id: UCnYMOamNKLGVlJgRUbamveA
+    verifie: web
+  - nom: Doom Debates
+    handle: "@DoomDebates"
+    niveau: exclue
+    channel_id: UCote8RH_wwSLza2Qb0GAQJw
+    verifie: web
+  - nom: The AI Risk Network
+    handle: "@TheAIRiskNetwork"
+    niveau: exclue
+    channel_id: UCTEpIeib92TuKo2cSs4wg8A
+    verifie: web
+  - nom: Lex Clips
+    handle: "@LexClips"
+    niveau: exclue
+    channel_id: UCJIfeSCssxSC_Dhc5s7woww
+    verifie: web
+  - nom: Nate Herk (AI Automation)
+    handle: "@nateherk"
+    niveau: exclue
+    channel_id: UC2ojq-nuP8ceeHqiroeKhBA
+    verifie: web

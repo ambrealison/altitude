@@ -106,7 +106,13 @@ export const Status = z.object({
   cout_mensuel_projete_usd: z.number().nonnegative(),
   alerte_cout: z.boolean(),
   quota_youtube: z.number().int().nonnegative(),
-  jetons: z.object({ entree: z.number().int().nonnegative(), sortie: z.number().int().nonnegative() }),
+  jetons: z.object({
+    entree: z.number().int().nonnegative(),
+    sortie: z.number().int().nonnegative(),
+    // Prompt cache: a zero read count across a run means the prefix changes between calls.
+    cache_lecture: z.number().int().nonnegative().optional(),
+    cache_ecriture: z.number().int().nonnegative().optional(),
+  }),
   etapes: z.record(z.string(), z.number().int().nonnegative()),
 });
 export type Status = z.infer<typeof Status>;

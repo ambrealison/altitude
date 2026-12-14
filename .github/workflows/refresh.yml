@@ -1,0 +1,148 @@
+name: Rafraîchissement
+
+# Runs every day at a non-round minute (UTC). The pipeline itself publishes only when the last
+# edition is at least 70 hours old (cron "every 3 days" drifts at month ends), but it processes
+# feedback on every run so that the notebook stays fresh on every device.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Publier même si la dernière édition a moins de 70 heures"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Tout faire sans rien publier (l'édition s'affiche dans le résumé du job)"
+        type: boolean
+        default: false
+      taille:
+        description: "Nombre de propositions, de 15 à 24 (vide : réglage de config/settings.yaml)"
+        type: number
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      published: ${{ steps.pipeline.outputs.published }}
+    env:
+      # The private data repository is optional: without it the run goes on without feedback.
+      HAS_DATA_REPO: ${{ secrets.DATA_REPO != '' && secrets.DATA_REPO_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Dépôt de données privé
+        if: env.HAS_DATA_REPO == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ secrets.DATA_REPO }}
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: .data-repo
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Pipeline
+        id: pipeline
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CONFIDENTIAL_TERMS: ${{ secrets.CONFIDENTIAL_TERMS }}
+          FORCE: ${{ inputs.force }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          TAILLE: ${{ inputs.taille }}
+        run: |
+          args=()
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$TAILLE" ]; then args+=(--taille "$TAILLE"); fi
+          node pipeline/src/cli.ts "${args[@]}"
+
+      # A failed run still commits data/status.json (ok: false); latest.json is never touched.
+      - name: Commit de l'édition ou du statut
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        env:
+          PUBLISHED: ${{ steps.pipeline.outputs.published }}
+          MESSAGE: ${{ steps.pipeline.outputs.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Rien à commiter dans data/."; exit 0; fi
+          if [ "$PUBLISHED" = "true" ]; then msg="$MESSAGE"; else msg="Statut du rafraîchissement : échec"; fi
+          git commit -q -m "$msg"
+          for attempt in 1 2 3; do
+            if git push -q; then exit 0; fi
+            git pull -q --rebase
+          done
+          exit 1
+
+      - name: Commit du dépôt de données
+        if: ${{ !cancelled() && env.HAS_DATA_REPO == 'true' && inputs.dry_run != true }}
+        working-directory: .data-repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Rien à commiter dans le dépôt de données."; exit 0; fi
+          git commit -q -m "Retours traités le $(date -u +%Y-%m-%d)"
+          for attempt in 1 2 3; do
+            if git push -q; then exit 0; fi
+            git pull -q --rebase
+          done
+          exit 1
+
+      - name: Ouvrir ou mettre à jour l'issue d'échec
+        if: ${{ failure() && inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Rafraîchissement en échec"
+          reason=$(node -e "try { const s = JSON.parse(require('fs').readFileSync('data/status.json', 'utf8')); console.log(s.ok ? '' : (s.raison || '')); } catch { console.log(''); }")
+          body=$(printf 'Le passage du %s a échoué.\n\nRaison : %s\n\nJournal du job : %s\n\nLa dernière édition reste en ligne ; le passage de demain réessaiera.' "$(date -u +%Y-%m-%d)" "${reason:-voir le journal du job}" "$RUN_URL")
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
+
+      - name: Fermer l'issue d'échec après une réussite
+        if: ${{ success() && steps.pipeline.outputs.published == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Rafraîchissement en échec"
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$num" ]; then
+            gh issue close "$num" --repo "$GITHUB_REPOSITORY" --comment "Édition publiée le $(date -u +%Y-%m-%d) : le rafraîchissement refonctionne."
+          fi
+
+  # A commit pushed with GITHUB_TOKEN does not trigger other workflows: call the deploy directly.
+  deploy:
+    needs: refresh
+    if: ${{ needs.refresh.outputs.published == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
