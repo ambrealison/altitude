@@ -45,8 +45,11 @@ export interface Settings {
   dataRepo: string | null;
   minDurationMin: number;
   langues: Array<'fr' | 'en'>;
-  thumbnails: boolean;
+  /** YouTube-like thumbnails: in colour by default, or desaturated, or hidden. */
+  miniatures: 'couleur' | 'desaturees' | 'masquees';
   theme: 'system' | 'light' | 'dark';
+  /** Version of the settings layout, for one-off migrations. */
+  settingsVersion: number;
   installBannerDismissed: boolean;
   welcomeDismissed: boolean;
 }
@@ -73,8 +76,9 @@ export const DEFAULT_SETTINGS: Settings = {
   dataRepo: null,
   minDurationMin: 20,
   langues: ['fr', 'en'],
-  thumbnails: false,
-  theme: 'system',
+  miniatures: 'couleur',
+  theme: 'light',
+  settingsVersion: 2,
   installBannerDismissed: false,
   welcomeDismissed: false,
 };
@@ -131,11 +135,15 @@ export function useAppState(): AppState {
 }
 
 export function withDefaults(saved: Partial<AppState> | undefined): AppState {
-  return {
-    ...DEFAULT_STATE,
-    ...saved,
-    settings: { ...DEFAULT_SETTINGS, ...(saved?.settings ?? {}) },
-  } as AppState;
+  const settings = { ...DEFAULT_SETTINGS, ...(saved?.settings ?? {}) } as Settings & { thumbnails?: boolean };
+  // Version 2 (YouTube-like look): light theme and colour thumbnails by default, set once.
+  if ((settings.settingsVersion ?? 1) < 2) {
+    settings.theme = 'light';
+    settings.miniatures = 'couleur';
+    settings.settingsVersion = 2;
+  }
+  delete settings.thumbnails;
+  return { ...DEFAULT_STATE, ...saved, settings } as AppState;
 }
 
 export async function loadState(): Promise<void> {

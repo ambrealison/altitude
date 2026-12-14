@@ -3,6 +3,8 @@ const VERSION = __VERSION__;
 const PRECACHE = __PRECACHE__;
 const SHELL_CACHE = `altitude-shell-${VERSION}`;
 const DATA_CACHE = 'altitude-edition-v1';
+const THUMBS_CACHE = 'altitude-thumbs-v1';
+const THUMBS_MAX = 300;
 const DATA_FILES = ['data/latest.json', 'data/library.json', 'data/status.json'];
 
 self.addEventListener('install', (event) => {
@@ -15,7 +17,9 @@ self.addEventListener('activate', (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((k) => k.startsWith('altitude-') && k !== SHELL_CACHE && k !== DATA_CACHE)
+          .filter(
+            (k) => k.startsWith('altitude-') && k !== SHELL_CACHE && k !== DATA_CACHE && k !== THUMBS_CACHE,
+          )
           .map((k) => caches.delete(k)),
       );
       await self.clients.claim();
@@ -73,10 +77,28 @@ async function shellFirst(request) {
   return fetch(request);
 }
 
+// YouTube thumbnails: cache first so the edition keeps its pictures offline; at most THUMBS_MAX kept.
+async function thumbnail(request) {
+  const cache = await caches.open(THUMBS_CACHE);
+  const cached = await cache.match(request, { ignoreVary: true });
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok || response.type === 'opaque') {
+    await cache.put(request, response.clone());
+    const keys = await cache.keys();
+    for (const old of keys.slice(0, Math.max(0, keys.length - THUMBS_MAX))) await cache.delete(old);
+  }
+  return response;
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  if (url.hostname === 'i.ytimg.com') {
+    event.respondWith(thumbnail(request));
+    return;
+  }
   if (url.origin !== self.location.origin) return;
   if (isDataRequest(url)) {
     event.respondWith(networkFirst(request));

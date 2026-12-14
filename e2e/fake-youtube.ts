@@ -23,12 +23,22 @@ window.YT = {
 window.onYouTubeIframeAPIReady && window.onYouTubeIframeAPIReady();
 `;
 
-export async function useFakeYouTube(page: Page): Promise<void> {
+// A 1x1 grey PNG standing in for YouTube thumbnails (no network in tests).
+const PIXEL = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  'base64',
+);
+
+export async function useFakeYouTube(page: Page, opts: { realThumbnails?: boolean } = {}): Promise<void> {
   await page.route('https://www.youtube.com/iframe_api', (route) =>
     route.fulfill({ contentType: 'text/javascript', body: FAKE_API }),
   );
   await page.route('https://www.youtube-nocookie.com/**', (route) =>
     route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>fake embed</title>' }),
   );
-  await page.route('https://i.ytimg.com/**', (route) => route.abort());
+  if (!opts.realThumbnails) {
+    await page.route('https://i.ytimg.com/**', (route) =>
+      route.fulfill({ contentType: 'image/png', body: PIXEL }),
+    );
+  }
 }

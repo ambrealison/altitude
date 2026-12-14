@@ -3,9 +3,9 @@ import type { Verdict } from '../../shared/schema.ts';
 import { Card } from './Card.tsx';
 import { categoryLabel, GARDEES_MAX, PILIER_ORDER, pilierLabel } from './config.ts';
 import { datePlain, dayLong } from './format.ts';
-import { Landscape, PlayMark } from './Landscape.tsx';
 import { Markdown } from './markdown.tsx';
 import { useAppState } from './store.ts';
+import { TopBar } from './Today.tsx';
 
 const VERDICT_LABELS: Record<Verdict, string> = {
   pepite: 'Pépite',
@@ -19,25 +19,22 @@ export function Kept() {
   const kept = [...app.kept].sort((a, b) => b.added.localeCompare(a.added));
   return (
     <main>
-      <header class="page-head">
-        <Landscape seed="gardees" />
-        <div class="hero-text">
-          <span class="brand">
-            <PlayMark size={26} /> Altitude
-          </span>
-          <h1 style={{ marginTop: '14px' }}>Gardées</h1>
-        </div>
-      </header>
+      <TopBar />
       <div class="screen">
-        <p class="subline" style={{ marginTop: 0 }}>
-          Tes vidéos mises de côté, {GARDEES_MAX} au maximum. Elles restent quand l’édition change.
-        </p>
+        <section class="edition-head">
+          <h1>Gardées</h1>
+          <p class="subline">
+            Tes vidéos mises de côté, {GARDEES_MAX} au maximum. Elles restent quand l’édition change.
+          </p>
+        </section>
         {kept.length === 0 ? (
-          <p class="empty">Rien de gardé pour l’instant. « Garder » sur une carte la met ici.</p>
+          <p class="empty">
+            Rien de gardé pour l’instant. Le menu ⋮ d’une vidéo, puis « Garder », la met ici.
+          </p>
         ) : (
-          <div class="cards section">
+          <div class="list section">
             {kept.map((k) => (
-              <Card key={k.video.id} video={k.video} footer={`Gardée le ${datePlain(k.added)}`} />
+              <Card key={k.video.id} video={k.video} compact footer={`Gardée le ${datePlain(k.added)}`} />
             ))}
           </div>
         )}
@@ -51,19 +48,14 @@ export function LibraryTab() {
   const videos = app.library?.videos ?? [];
   return (
     <main>
-      <header class="page-head">
-        <Landscape seed="bibliotheque" />
-        <div class="hero-text">
-          <span class="brand">
-            <PlayMark size={26} /> Altitude
-          </span>
-          <h1 style={{ marginTop: '14px' }}>Bibliothèque</h1>
-        </div>
-      </header>
+      <TopBar />
       <div class="screen">
-        <p class="subline" style={{ marginTop: 0 }}>
-          Le fonds permanent : des vidéos intemporelles, classées par pilier et par catégorie.
-        </p>
+        <section class="edition-head">
+          <h1>Bibliothèque</h1>
+          <p class="subline">
+            Le fonds permanent : des vidéos intemporelles, classées par pilier et par catégorie.
+          </p>
+        </section>
         {videos.length === 0 ? (
           <p class="empty">
             La bibliothèque est en cours de constitution : chaque vidéo y entre après ta validation.
@@ -81,7 +73,7 @@ export function LibraryTab() {
                 {cats.map((c) => (
                   <div key={c} class="section" style={{ marginTop: '14px' }}>
                     <p class="section-title">{categoryLabel(p, c)}</p>
-                    <div class="cards">
+                    <div class="grid">
                       {inPilier
                         .filter((v) => v.categorie === c)
                         .map((v) => (
@@ -151,19 +143,12 @@ export function Carnet() {
 
   return (
     <main>
-      <header class="page-head">
-        <Landscape seed="carnet" />
-        <div class="hero-text">
-          <span class="brand">
-            <PlayMark size={26} /> Altitude
-          </span>
-          <h1 style={{ marginTop: '14px' }}>Carnet</h1>
-        </div>
-      </header>
+      <TopBar />
       <div class="screen">
-        <p class="subline" style={{ marginTop: 0 }}>
-          Ce que tu as retenu, vidéo après vidéo.
-        </p>
+        <section class="edition-head">
+          <h1>Carnet</h1>
+          <p class="subline">Ce que tu as retenu, vidéo après vidéo.</p>
+        </section>
 
         {app.remoteSynthese && (
           <section class="section" aria-labelledby="synthese">

@@ -113,20 +113,36 @@ test('chapters seek inside the player', async ({ page }) => {
   await expect(page.locator('iframe.player-frame')).toHaveAttribute('src', /start=230/);
 });
 
-test('keeps and dismisses videos', async ({ page }) => {
+test('keeps and dismisses videos from the card menu', async ({ page }) => {
   await page.goto('./');
   const card = page.locator('article.card').filter({ hasText: 'Kevin Roose' }).first();
+  await card.getByRole('button', { name: 'Plus d’actions' }).click();
   await card.getByRole('button', { name: 'Garder', exact: true }).click();
-  await expect(card.getByRole('button', { name: 'Gardée', exact: true })).toBeVisible();
+  await expect(page.getByText('Gardée pour plus tard.')).toBeVisible();
   await page.getByRole('button', { name: 'Gardées' }).click();
   await expect(page.locator('article.card')).toHaveCount(1);
   await page.getByRole('button', { name: 'Aujourd’hui' }).click();
 
   const target = page.locator('article.card').filter({ hasText: 'Faunalytics' }).first();
+  await target.getByRole('button', { name: 'Plus d’actions' }).click();
   await target.getByRole('button', { name: 'Pas pour moi' }).click();
   await target.getByRole('button', { name: 'hors sujet' }).click();
   await expect(page.locator('article.card').filter({ hasText: 'Faunalytics' })).toHaveCount(0);
-  await expect(page.getByText(/vidéo écartée : les revoir/)).toBeVisible();
+  await expect(page.getByText(/vidéo écartée\s:\sles revoir/)).toBeVisible();
+});
+
+test('shows thumbnails with their duration, and only the edition after a video', async ({ page }) => {
+  await page.goto('./');
+  const first = page.locator('article.card').first();
+  await expect(first.locator('.thumb .duration')).toHaveText(/^\d{1,2}:\d{2}(:\d{2})?$/);
+  await page.getByRole('heading', { name: COMTE }).first().getByRole('button').click();
+  await expect(page.getByRole('heading', { name: 'Dans cette édition' })).toBeVisible();
+  const ids = new Set(edition.videos.map((v: { id: string }) => v.id));
+  const srcs = await page
+    .locator('.watch-body .card .thumb img')
+    .evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).src));
+  expect(srcs.length).toBeGreaterThan(0);
+  for (const src of srcs) expect(ids.has(/\/vi\/([^/]+)\//.exec(src)?.[1] ?? '')).toBe(true);
 });
 
 test('says "Tu as tout vu" when everything is seen or dismissed (import)', async ({ page }) => {
@@ -169,7 +185,7 @@ test('is installable: manifest, icons, iOS meta, CSP and referrer policy', async
   await expect(page.locator('meta[name="apple-mobile-web-app-capable"]')).toHaveAttribute('content', 'yes');
   await expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).toHaveAttribute(
     'content',
-    'black-translucent',
+    'default',
   );
   await expect(page.locator('meta[name="referrer"]')).toHaveAttribute(
     'content',

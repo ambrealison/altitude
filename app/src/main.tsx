@@ -76,8 +76,7 @@ function registerServiceWorker(): void {
 
 async function main(): Promise<void> {
   await loadState();
-  const theme = getState().settings.theme;
-  if (theme !== 'system') document.documentElement.dataset.theme = theme;
+  document.documentElement.dataset.theme = getState().settings.theme;
   render(<App updateReady={updateReady} />, document.getElementById('app')!);
   await refreshData();
   document.addEventListener('visibilitychange', () => {

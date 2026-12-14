@@ -223,9 +223,9 @@ export function SettingsScreen() {
             <div class="segmented three">
               {(
                 [
-                  ['system', 'Système'],
                   ['light', 'Clair'],
                   ['dark', 'Sombre'],
+                  ['system', 'Système'],
                 ] as const
               ).map(([value, label]) => (
                 <button
@@ -240,14 +240,28 @@ export function SettingsScreen() {
               ))}
             </div>
           </fieldset>
-          <label class="check">
-            <input
-              type="checkbox"
-              checked={s.thumbnails}
-              onChange={(e) => setSettings({ thumbnails: (e.target as HTMLInputElement).checked })}
-            />
-            Afficher les miniatures (désaturées)
-          </label>
+          <fieldset class="field">
+            <legend class="label">Miniatures</legend>
+            <div class="segmented three">
+              {(
+                [
+                  ['couleur', 'Couleur'],
+                  ['desaturees', 'Désaturées'],
+                  ['masquees', 'Masquées'],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  type="button"
+                  class="chip"
+                  key={value}
+                  aria-pressed={s.miniatures === value}
+                  onClick={() => setSettings({ miniatures: value })}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
         </section>
 
         <section class="section" aria-labelledby="donnees">

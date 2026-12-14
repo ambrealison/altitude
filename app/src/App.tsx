@@ -32,9 +32,8 @@ export function App({
   useEffect(() => updateReady.subscribe(() => setUpdate(true)), []);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (app.settings.theme === 'system') delete root.dataset.theme;
-    else root.dataset.theme = app.settings.theme;
+    // Light by default; "system" follows the phone, "dark" forces the night look.
+    document.documentElement.dataset.theme = app.settings.theme;
   }, [app.settings.theme]);
 
   // While an overlay is open, the page behind must not scroll or be reachable.

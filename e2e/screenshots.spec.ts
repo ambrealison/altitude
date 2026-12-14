@@ -16,7 +16,7 @@ async function shot(page: Page, name: string) {
 }
 
 async function open(page: Page) {
-  await useFakeYouTube(page);
+  await useFakeYouTube(page, { realThumbnails: true });
   await page.goto('./');
   await page.getByRole('button', { name: 'Fermer' }).click();
 }
@@ -25,9 +25,11 @@ test('captures', async ({ page }) => {
   await open(page);
   await shot(page, '01-aujourdhui');
 
-  await page.getByRole('heading', { name: /les 3 pistes/ }).scrollIntoViewIfNeeded();
-  await page.evaluate(() => window.scrollBy(0, -20));
-  await shot(page, '02-les-3-pistes');
+  await page.evaluate(() => {
+    const h = document.getElementById('g-impact');
+    if (h) window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 130);
+  });
+  await shot(page, '02-pilier-impact');
 
   await page.getByRole('button', { name: 'Ralentir, me recentrer' }).click();
   await page.getByRole('button', { name: 'Intériorité' }).click();
@@ -66,6 +68,6 @@ test('captures', async ({ page }) => {
   await page.getByRole('button', { name: 'Retour' }).click();
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot(page, '09-sombre');
-  await page.getByRole('heading', { name: /les 3 pistes/ }).scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, 420));
   await shot(page, '10-sombre-cartes');
 });

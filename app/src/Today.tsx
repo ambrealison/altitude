@@ -5,7 +5,7 @@ import { Card } from './Card.tsx';
 import { categoryLabel, ENVIE_ORDER, envieLabel, PILIER_ORDER, pilierLabel, RETARD_JOURS } from './config.ts';
 import { ageInDays, capitalize, dayLong, dayShort, duration, plural, typo } from './format.ts';
 import { IconBalance, IconSettings } from './icons.tsx';
-import { Landscape, PlayMark, RidgeMark } from './Landscape.tsx';
+import { Landscape, PlayMark } from './Landscape.tsx';
 import {
   allDone,
   balance,
@@ -40,6 +40,38 @@ function toggle<T>(list: T[], value: T): T[] {
   return list.includes(value) ? list.filter((x) => x !== value) : [...list, value];
 }
 
+/** The sticky YouTube-like header: logo, two icons and the envie chips. */
+export function TopBar({ children }: { children?: preact.ComponentChildren }) {
+  return (
+    <header class="topbar-yt">
+      <div class="topbar-row">
+        <span class="brand">
+          <PlayMark size={30} /> Altitude
+        </span>
+        <div class="icon-buttons">
+          <button
+            type="button"
+            class="icon-button"
+            aria-label="Équilibre"
+            onClick={() => openOverlay({ kind: 'balance' })}
+          >
+            <IconBalance />
+          </button>
+          <button
+            type="button"
+            class="icon-button"
+            aria-label="Réglages"
+            onClick={() => openOverlay({ kind: 'settings' })}
+          >
+            <IconSettings />
+          </button>
+        </div>
+      </div>
+      {children}
+    </header>
+  );
+}
+
 export function Today() {
   const app = useAppState();
   const [filters, setFiltersState] = useState<Filters>(rememberedFilters);
@@ -53,9 +85,11 @@ export function Today() {
 
   if (!edition) {
     return (
-      <main class="screen">
-        <p class="wordmark">Altitude</p>
-        <p class="empty">L’édition se charge. Si rien n’apparaît, vérifie ta connexion.</p>
+      <main>
+        <TopBar />
+        <div class="screen">
+          <p class="empty">L’édition se charge. Si rien n’apparaît, vérifie ta connexion.</p>
+        </div>
       </main>
     );
   }
@@ -81,40 +115,39 @@ export function Today() {
   const visible = new Set(ranked.map((r) => r.video.id));
 
   return (
-    <main class="today">
-      <header class="hero">
-        <Landscape seed={edition.id} class="hero-art" />
-        <div class="hero-top">
-          <span class="brand">
-            <PlayMark size={30} /> Altitude
-          </span>
-          <div class="icon-buttons">
+    <main class="home">
+      <TopBar>
+        <nav class="chips row moods" aria-label="De quoi as-tu envie ?">
+          <button
+            type="button"
+            class="chip"
+            aria-pressed={filters.envies.length === 0}
+            onClick={() => setFilters({ ...filters, envies: [] })}
+          >
+            Tout
+          </button>
+          {ENVIE_ORDER.map((e) => (
             <button
               type="button"
-              class="icon-button"
-              aria-label="Équilibre"
-              onClick={() => openOverlay({ kind: 'balance' })}
+              class="chip"
+              key={e}
+              aria-pressed={filters.envies.includes(e)}
+              onClick={() => setFilters({ ...filters, envies: toggle(filters.envies, e) })}
             >
-              <IconBalance />
+              {envieLabel(e)}
             </button>
-            <button
-              type="button"
-              class="icon-button"
-              aria-label="Réglages"
-              onClick={() => openOverlay({ kind: 'settings' })}
-            >
-              <IconSettings />
-            </button>
-          </div>
-        </div>
-        <div class="hero-text">
+          ))}
+        </nav>
+      </TopBar>
+
+      <div class="screen">
+        <section class="edition-head">
           <h1>Édition du {dayLong(`${edition.id}T12:00:00`)}</h1>
           <p class="subline">
             {plural(edition.videos.length, 'proposition', 'propositions')}, prochaine édition {nextDay}
           </p>
-        </div>
-      </header>
-      <div class="screen">
+        </section>
+
         {showWelcome && (
           <div class="banner" role="note">
             <div>
@@ -145,36 +178,17 @@ export function Today() {
         )}
 
         {edition.edito && (
-          <details class="edito" open>
-            <summary>L’édito</summary>
+          <details class="edito">
+            <summary>Le mot de l’édition</summary>
             <p>{typo(edition.edito)}</p>
           </details>
         )}
 
-        <section class="section" aria-labelledby="q-envie">
-          <h2 class="question" id="q-envie">
-            De quoi as-tu envie ?
-          </h2>
-          <div class="chips row">
-            {ENVIE_ORDER.map((e) => (
-              <button
-                type="button"
-                class="chip"
-                key={e}
-                aria-pressed={filters.envies.includes(e)}
-                onClick={() => setFilters({ ...filters, envies: toggle(filters.envies, e) })}
-              >
-                {envieLabel(e)}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section class="section" aria-labelledby="q-temps">
-          <h2 class="question" id="q-temps">
+        <section class="filters" aria-label="Filtres">
+          <h2 class="sr-only" id="q-temps">
             Combien de temps as-tu ?
           </h2>
-          <div class="chips row">
+          <div class="chips row small">
             {TEMPS_OPTIONS.map((o) => (
               <button
                 type="button"
@@ -186,11 +200,7 @@ export function Today() {
                 {o.label}
               </button>
             ))}
-          </div>
-        </section>
-
-        <section class="section" aria-label="Piliers et catégories">
-          <div class="chips row">
+            <span class="chip-sep" aria-hidden="true" />
             {PILIER_ORDER.map((p) => (
               <button
                 type="button"
@@ -229,8 +239,8 @@ export function Today() {
 
         {filtering ? (
           <section class="section" aria-live="polite">
-            <div class="masthead">
-              <p class="section-title">{plural(ranked.length, 'vidéo', 'vidéos')}</p>
+            <div class="results-head">
+              <h2 class="shelf-title">{plural(ranked.length, 'vidéo', 'vidéos')}</h2>
               <button type="button" class="clear" onClick={() => setFilters(NO_FILTERS)}>
                 Effacer les filtres
               </button>
@@ -240,7 +250,7 @@ export function Today() {
                 Rien ne correspond dans cette édition. Essaie une autre envie, ou plus de temps.
               </p>
             ) : (
-              <div class="cards">
+              <div class="grid">
                 {ranked.map((r) => (
                   <Card key={r.video.id} video={r.video} viaPassage={r.viaPassage} />
                 ))}
@@ -250,32 +260,28 @@ export function Today() {
         ) : (
           <>
             {pistes.length > 0 && !done && (
-              <section class="section band" aria-labelledby="pistes">
-                <h2 class="band-title" id="pistes">
+              <section class="section" aria-labelledby="pistes">
+                <h2 class="shelf-title" id="pistes">
                   Si tu ne sais pas : les 3 pistes
                 </h2>
-                <p class="subline band-sub">
+                <p class="subline shelf-sub">
                   Une par pilier, {duration(pistes.reduce((a, v) => a + v.duree_s, 0))} au total.
                 </p>
-                <div class="cards">
+                <div class="shelf">
                   {pistes.map((v) => (
-                    <Card
-                      key={v.id}
-                      video={v}
-                      label={`${pilierLabel(v.pilier, true)} · ${categoryLabel(v.pilier, v.categorie, true)}`}
-                    />
+                    <Card key={v.id} video={v} label={pilierLabel(v.pilier, true)} />
                   ))}
                 </div>
               </section>
             )}
             {joker && st[joker.id] !== 'ecarte' && !done && (
               <section class="section" aria-labelledby="joker">
-                <h2 class="band-title" id="joker">
+                <h2 class="shelf-title" id="joker">
                   Le joker
                 </h2>
-                <p class="subline band-sub">Une vidéo hors de ta zone de confort, pour être bousculé.</p>
-                <div class="cards">
-                  <Card video={joker} label="Hors de ta zone de confort" />
+                <p class="subline shelf-sub">Une vidéo hors de ta zone de confort, pour être bousculé.</p>
+                <div class="grid">
+                  <Card video={joker} label="Joker" />
                 </div>
               </section>
             )}
@@ -283,12 +289,12 @@ export function Today() {
               const group = ranked.filter((r) => r.video.pilier === p);
               if (group.length === 0) return null;
               return (
-                <section key={p} class={`p-${p}`} aria-labelledby={`g-${p}`}>
-                  <div class="group-title">
-                    <RidgeMark size={26} />
-                    <h2 id={`g-${p}`}>{pilierLabel(p)}</h2>
-                  </div>
-                  <div class="cards">
+                <section key={p} class={`section p-${p}`} aria-labelledby={`g-${p}`}>
+                  <h2 class="shelf-title pillar-title" id={`g-${p}`}>
+                    <span class="dot" />
+                    {pilierLabel(p)}
+                  </h2>
+                  <div class="grid">
                     {group.map((r) => (
                       <Card key={r.video.id} video={r.video} viaPassage={r.viaPassage} />
                     ))}
@@ -308,7 +314,7 @@ export function Today() {
           </div>
         ) : (
           <div class="end">
-            <RidgeMark size={28} />
+            <PlayMark size={28} />
             <p>C’est tout pour cette édition.</p>
           </div>
         )}
@@ -323,14 +329,14 @@ export function Today() {
             >
               {showDismissed
                 ? 'Masquer les vidéos écartées'
-                : `${capitalize(plural(dismissed.length, 'vidéo écartée', 'vidéos écartées'))} : les revoir`}
+                : `${capitalize(plural(dismissed.length, 'vidéo écartée', 'vidéos écartées'))} : les revoir`}
             </button>
             {showDismissed && (
-              <div class="cards" style={{ marginTop: '12px' }}>
+              <div class="list" style={{ marginTop: '12px' }}>
                 {dismissed
                   .filter((v) => !visible.has(v.id))
                   .map((v) => (
-                    <Card key={v.id} video={v} />
+                    <Card key={v.id} video={v} compact />
                   ))}
               </div>
             )}
