@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import type { Effort } from './config.ts';
 import type { CostTracker, TokenUsage } from './cost.ts';
-import type { ModelCall, ModelRequest, ModelResponse } from './curate.ts';
+import { type ModelCall, type ModelRequest, type ModelResponse, ModelUnavailableError } from './curate.ts';
 import type { Journal } from './util.ts';
 
 export const CLI_COMMAND = 'claude';
@@ -262,6 +262,20 @@ export function createCliModelCall(
   };
 }
 
+/** Not logged in, expired or revoked token, wrong credentials. */
+export function isAuthError(message: string, status?: number | null): boolean {
+  if (status === 401 || status === 403) return true;
+  return /not logged in|\/login|authenticat|oauth|invalid (api )?key|unauthori[sz]ed|token (has )?(expired|been revoked)/i.test(
+    message,
+  );
+}
+
+/** The subscription's usage window is exhausted: later calls of this run would fail too. */
+export function isLimitError(message: string, status?: number | null): boolean {
+  if (status === 429) return true;
+  return /usage limit|limit reached|rate limit|quota/i.test(message);
+}
+
 function interpret<T>(
   out: CliOutcome,
   req: ModelRequest<T>,
@@ -275,10 +289,12 @@ function interpret<T>(
     model,
   });
   if (out.spawnError) {
+    // A missing binary will not appear on retry: stop every model call of the run at once.
+    if (out.spawnError.code === 'ENOENT') {
+      throw new ModelUnavailableError(`CLI ${ctx.command} introuvable (npm install -g ${CLI_PACKAGE})`);
+    }
     return fail(
-      out.spawnError.code === 'ENOENT'
-        ? `CLI ${ctx.command} introuvable (npm install -g ${CLI_PACKAGE})`
-        : `CLI ${ctx.command} impossible à lancer (${oneLine(out.spawnError.code ?? out.spawnError.message)})`,
+      `CLI ${ctx.command} impossible à lancer (${oneLine(out.spawnError.code ?? out.spawnError.message)})`,
     );
   }
   if (out.timedOut) return fail(`CLI arrêtée après ${Math.round(ctx.timeoutMs / 1000)} s sans réponse`);
@@ -301,6 +317,14 @@ function interpret<T>(
   if (res.is_error) {
     const message = oneLine(res.result ?? res.errors?.join(' ; ') ?? res.subtype) || 'sans message';
     const status = res.api_error_status ? `, statut ${res.api_error_status}` : '';
+    // Authentication or subscription limits fail every remaining call the same way: give up at
+    // once (heuristic edition) instead of spending two attempts per batch.
+    if (isAuthError(message, res.api_error_status)) {
+      throw new ModelUnavailableError(`abonnement Claude refusé (${message}${status})`);
+    }
+    if (isLimitError(message, res.api_error_status)) {
+      throw new ModelUnavailableError(`limite de l'abonnement Claude atteinte (${message}${status})`);
+    }
     return fail(`erreur de la CLI (${message}${status})`, usage, model);
   }
   if (res.stop_reason === 'refusal') return fail('refus du modèle', usage, model);

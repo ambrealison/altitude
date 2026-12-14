@@ -292,7 +292,7 @@ describe('dry run, end to end', () => {
     expect(logs.some((l) => l.includes('en équivalent API (abonnement)'))).toBe(true);
   });
 
-  it('subscription provider failing (expired token): each batch tried twice, then the heuristic edition', async () => {
+  it('subscription provider failing (expired token): stops at the first refusal, then the heuristic edition', async () => {
     vi.stubEnv('CLAUDE_CODE_OAUTH_TOKEN', 'oauth-test');
     vi.stubEnv('ANTHROPIC_API_KEY', 'sk-test');
     const cli: CliInvocation[] = [];
@@ -301,8 +301,9 @@ describe('dry run, end to end', () => {
     const e = preview();
     expect(e.secours).toBe(true);
     expect(e.edito).toBe("Édition de secours, la sélection n'a pas été relue.");
-    expect(cli.length % 2).toBe(0);
-    expect(cli.length).toBeGreaterThanOrEqual(2);
+    // Only the batches already in flight when the first refusal came back reached the CLI.
+    expect(cli.length).toBeGreaterThanOrEqual(1);
+    expect(cli.length).toBeLessThanOrEqual(3);
     expect(recorded.some((r) => r.url.includes('anthropic'))).toBe(false);
   });
 

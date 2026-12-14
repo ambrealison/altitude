@@ -10,6 +10,8 @@ import {
   childEnv,
   cliJsonSchema,
   createCliModelCall,
+  isAuthError,
+  isLimitError,
   oneLine,
   parseCliStdout,
   spawnCli,
@@ -22,6 +24,7 @@ import {
   curate,
   curatorOutputSchema,
   type ModelRequest,
+  ModelUnavailableError,
 } from '../src/curate.ts';
 import { editorialSchema } from '../src/editorial.ts';
 import { SynthesisSchema } from '../src/feedback.ts';
@@ -227,10 +230,60 @@ describe('claude CLI results', () => {
         1,
       ),
     ]);
+    // An authentication failure stops the run's model calls at once (heuristic edition).
+    await expect(c(req())).rejects.toThrow(ModelUnavailableError);
+  });
+
+  it('maps a non-authentication error result to a problem with its message', async () => {
+    const { c } = call([
+      ok(
+        cliJson({
+          is_error: true,
+          result: 'Internal server error',
+          structured_output: null,
+          total_cost_usd: 0,
+          usage: { input_tokens: 0, output_tokens: 0 },
+          modelUsage: {},
+        }),
+        1,
+      ),
+    ]);
     const res = await c(req());
     expect(res.output).toBeNull();
     expect(res.problem).toContain('erreur de la CLI');
-    expect(res.problem).toContain('OAuth session expired');
+    expect(res.problem).toContain('Internal server error');
+  });
+
+  it('recognises authentication and subscription-limit errors', () => {
+    expect(isAuthError('Not logged in · Please run /login')).toBe(true);
+    expect(isAuthError('Failed to authenticate: OAuth session expired')).toBe(true);
+    expect(isAuthError('anything', 401)).toBe(true);
+    expect(isAuthError('Internal server error')).toBe(false);
+    expect(isLimitError('Claude usage limit reached')).toBe(true);
+    expect(isLimitError('anything', 429)).toBe(true);
+    expect(isLimitError('Internal server error')).toBe(false);
+  });
+
+  it('stops the whole curation at the first "Not logged in" instead of retrying every batch', async () => {
+    const notLogged = ok(
+      cliJson({
+        is_error: true,
+        result: 'Not logged in · Please run /login',
+        structured_output: null,
+        total_cost_usd: 0,
+        usage: { input_tokens: 0, output_tokens: 0 },
+        modelUsage: {},
+      }),
+      1,
+    );
+    const { runner, calls } = fakeRunner([notLogged, notLogged, notLogged, notLogged]);
+    const journal = quiet();
+    const c = createCliModelCall(new CostTracker(cfg().settings.tarifs_usd_par_mtok), journal, { runner, timeoutMs: 300_000 });
+    const cands = Array.from({ length: 40 }, (_, i) => candidate({ id: vid(i) }));
+    await expect(
+      curate(cands, { cfg: cfg(), confidentialTerms: [], call: c, gouts: '', journal }),
+    ).rejects.toThrow(ModelUnavailableError);
+    expect(calls.length).toBeLessThanOrEqual(3);
   });
 
   it('reads the error list of an error subtype', async () => {
@@ -280,13 +333,13 @@ describe('claude CLI results', () => {
     ]);
     expect((await c(req())).problem).toBe('sortie illisible de la CLI (code 1 : boom)');
     expect((await c(req())).problem).toBe('CLI arrêtée après 300 s sans réponse');
-    expect((await c(req())).problem).toContain('introuvable');
+    await expect(c(req())).rejects.toThrow('introuvable');
   });
 
   it('retries a failing call once, then gives up (callWithRetry)', async () => {
     const journal = quiet();
     const { c, calls } = call([
-      ok(cliJson({ is_error: true, result: 'Claude AI usage limit reached' }), 1),
+      ok(cliJson({ is_error: true, result: 'Internal server error' }), 1),
       { stdout: '', stderr: '', code: null, timedOut: true, spawnError: null },
     ]);
     expect(await callWithRetry(c, req(), () => null, journal)).toBeNull();
@@ -371,6 +424,8 @@ describe('provider selection', () => {
     expect(noToken.ok).toBe(false);
     expect(noToken.message).toContain('CLAUDE_CODE_OAUTH_TOKEN');
     expect(noToken.message).toContain('mode de secours');
+    // A token pasted from an empty clipboard is only blanks.
+    expect(providerAvailability('abonnement', { CLAUDE_CODE_OAUTH_TOKEN: '   ' }).ok).toBe(false);
   });
 
   it('needs the API key for the API, never falling back to the subscription', () => {

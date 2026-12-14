@@ -22,7 +22,8 @@ export interface Availability {
  */
 export function providerAvailability(f: Fournisseur, env: NodeJS.ProcessEnv = process.env): Availability {
   if (f === 'abonnement') {
-    if (env.CLAUDE_CODE_OAUTH_TOKEN) {
+    // A secret pasted from an empty clipboard arrives as blanks: treat it as missing.
+    if (env.CLAUDE_CODE_OAUTH_TOKEN?.trim()) {
       return {
         ok: true,
         message: 'Modèle : abonnement Claude, par la CLI claude (jeton CLAUDE_CODE_OAUTH_TOKEN).',
@@ -37,10 +38,10 @@ export function providerAvailability(f: Fournisseur, env: NodeJS.ProcessEnv = pr
     return {
       ok: false,
       message:
-        "Fournisseur « abonnement » choisi mais CLAUDE_CODE_OAUTH_TOKEN est absent : mode de secours sans modèle (pas de bascule vers l'API).",
+        "Fournisseur « abonnement » choisi mais CLAUDE_CODE_OAUTH_TOKEN est absent ou vide : mode de secours sans modèle (pas de bascule vers l'API).",
     };
   }
-  if (env.ANTHROPIC_API_KEY) {
+  if (env.ANTHROPIC_API_KEY?.trim()) {
     return { ok: true, message: "Modèle : API Anthropic, facturée à l'usage (ANTHROPIC_API_KEY)." };
   }
   return {
