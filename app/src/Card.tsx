@@ -3,6 +3,8 @@ import type { Video } from '../../shared/schema.ts';
 import { formatTimestamp } from '../../shared/text.ts';
 import { categoryLabel, envieLabel } from './config.ts';
 import { duration, metaLine, typo } from './format.ts';
+import { IconKept, IconPlay } from './icons.tsx';
+import { CardRidge } from './Landscape.tsx';
 import { openVideo, showToast } from './nav.ts';
 import { dismiss, isKept, toggleKept, undismiss, useAppState } from './store.ts';
 
@@ -57,6 +59,7 @@ export function Card({ video, viaPassage = false, label, footer }: CardProps) {
       {app.settings.thumbnails && (
         <img class="thumb" src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
       )}
+      <CardRidge seed={video.id} />
       <div class="card-body">
         <div class="kicker">
           <span>{label ?? categoryLabel(video.pilier, video.categorie, true)}</span>
@@ -115,9 +118,11 @@ export function Card({ video, viaPassage = false, label, footer }: CardProps) {
             class="btn primary"
             onClick={() => openVideo(video, viaPassage ? 'passage' : undefined)}
           >
+            <IconPlay size={16} />
             {status === 'en_cours' ? 'Reprendre' : 'Regarder'}
           </button>
           <button type="button" class="btn" aria-pressed={kept} onClick={onKeep}>
+            <IconKept size={17} />
             {kept ? 'Gardée' : 'Garder'}
           </button>
           {status === 'ecarte' ? (

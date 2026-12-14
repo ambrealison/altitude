@@ -9,7 +9,6 @@ const jobs = [
   { svg: 'icon.svg', out: 'icon-192.png', size: 192 },
   { svg: 'icon.svg', out: 'icon-512.png', size: 512 },
   { svg: 'icon-maskable.svg', out: 'icon-maskable-512.png', size: 512 },
-  { svg: 'icon.svg', out: 'icon-60.png', size: 60 },
 ];
 
 const browser = await chromium.launch();

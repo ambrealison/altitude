@@ -4,6 +4,7 @@ import { formatTimestamp } from '../../shared/text.ts';
 import { categoryLabel, envieLabel, pilierLabel } from './config.ts';
 import { datePlain, duration, metaLine, typo } from './format.ts';
 import { IconBack, IconHeadphones, IconPlay, IconShare } from './icons.tsx';
+import { Landscape } from './Landscape.tsx';
 import { closeOverlay, showToast } from './nav.ts';
 import {
   createEmbed,
@@ -195,15 +196,18 @@ export function VideoScreen({ video, start }: { video: Video; start?: 'debut' | 
             <div class="player" ref={holder} data-player-state={phase} hidden={phase === 'facade'} />
             {phase === 'facade' && (
               <div class="facade">
-                <span class="kicker">
-                  {pilierLabel(video.pilier, true)} · {categoryLabel(video.pilier, video.categorie, true)}
-                </span>
-                <p class="facade-title">
-                  {metaLine([video.chaine, duration(video.duree_s)])}
-                  {start === 'passage' && passage
-                    ? `, meilleur passage de ${formatTimestamp(passage.debut_s)} à ${formatTimestamp(passage.fin_s)}`
-                    : ''}
-                </p>
+                <Landscape seed={video.id} />
+                <div>
+                  <span class="kicker">
+                    {pilierLabel(video.pilier, true)} · {categoryLabel(video.pilier, video.categorie, true)}
+                  </span>
+                  <p class="facade-title">
+                    {metaLine([video.chaine, duration(video.duree_s)])}
+                    {start === 'passage' && passage
+                      ? `, meilleur passage de ${formatTimestamp(passage.debut_s)} à ${formatTimestamp(passage.fin_s)}`
+                      : ''}
+                  </p>
+                </div>
                 <button type="button" class="play" onClick={() => void begin(playFrom)}>
                   <IconPlay size={20} /> {playLabel}
                 </button>

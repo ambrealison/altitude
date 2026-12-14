@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>Altitude</title>
-  <rect width="512" height="512" fill="#1c1d1f"/>
-  <g transform="translate(256 268) scale(0.72) translate(-256 -268)">
-    <circle cx="364" cy="150" r="22" fill="#d9a273"/>
-    <polyline points="92,356 188,236 238,288 316,180 420,356" fill="none" stroke="#f1e9da" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="92" y1="400" x2="420" y2="400" stroke="#8d9a6a" stroke-width="14" stroke-linecap="round"/>
+  <rect width="512" height="512" fill="#f7f3ec"/>
+  <g transform="translate(256 256) scale(0.74) translate(-256 -256)">
+    <rect x="64" y="122" width="384" height="268" rx="78" fill="#13a89d"/>
+    <path d="M214 186v140l118-70z" fill="#fff"/>
+    <path d="M64 344l70-52 44 30 62-58 74 62 46-34 88 58v-10c0 43-35 50-78 50H142c-43 0-78-7-78-50z" fill="#0d7f77"/>
   </g>
 </svg>
