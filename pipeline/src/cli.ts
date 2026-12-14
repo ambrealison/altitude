@@ -6,24 +6,19 @@
 //   --taille N      number of proposals (15 to 24)
 //   --data-dir P    local checkout of the private data repository (default .data-repo)
 //   --heuristic     force the no-model fallback
+// The model provider (Claude subscription through the CLI, or the Anthropic API) comes from
+// `curateur.fournisseur` in config/settings.yaml; see provider.ts.
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Anthropic from '@anthropic-ai/sdk';
-import type { Edition, Video } from '../../shared/schema.ts';
+import type { Edition, Fournisseur, Video } from '../../shared/schema.ts';
 import { type AssembleRules, assemble, thinPillars } from './assemble.ts';
 import { checkEdition, parseConfidentialTerms } from './checks.ts';
+import type { CliRunner } from './claude-cli.ts';
 import { activeSources, collect } from './collect.ts';
 import { type Config, loadConfig, type Origin, type SourceLevel } from './config.ts';
 import { CostTracker } from './cost.ts';
-import {
-  createModelCall,
-  curate,
-  HEURISTIC_EDITO,
-  heuristicCurate,
-  type ModelCall,
-  ModelUnavailableError,
-} from './curate.ts';
+import { curate, HEURISTIC_EDITO, heuristicCurate, type ModelCall, ModelUnavailableError } from './curate.ts';
 import { discover, pickQueries, rotationOrder } from './discover.ts';
 import { deterministicPicks, editorial } from './editorial.ts';
 import { enrich } from './enrich.ts';
@@ -40,6 +35,7 @@ import {
   videoInfoFrom,
 } from './feedback.ts';
 import { hardFilter } from './filter.ts';
+import { createProviderCall, providerAvailability } from './provider.ts';
 import {
   buildEdition,
   readEditions,
@@ -162,7 +158,13 @@ function candidatesSummary(cands: Candidate[]): string {
   ].join('\n');
 }
 
-export async function run(argv: string[], now = new Date()): Promise<number> {
+/** Test seams: the provider (instead of settings.yaml) and the CLI runner (instead of spawning). */
+export interface RunDeps {
+  fournisseur?: Fournisseur;
+  cliRunner?: CliRunner;
+}
+
+export async function run(argv: string[], now = new Date(), deps: RunDeps = {}): Promise<number> {
   const args = parseArgs(argv);
   const cfg = loadConfig();
   const root = cfg.root;
@@ -177,15 +179,22 @@ export async function run(argv: string[], now = new Date()): Promise<number> {
   const write = !args.dryRun;
 
   const heuristicForced = args.heuristic || cfg.settings.curateur.mode === 'heuristic';
-  const hasAnthropicKey = Boolean(process.env.ANTHROPIC_API_KEY);
-  let mode: 'llm' | 'heuristic' = !heuristicForced && hasAnthropicKey ? 'llm' : 'heuristic';
+  const fournisseur = deps.fournisseur ?? cfg.settings.curateur.fournisseur;
+  const availability = providerAvailability(fournisseur);
+  let mode: 'llm' | 'heuristic' = !heuristicForced && availability.ok ? 'llm' : 'heuristic';
   let call: ModelCall | null = null;
-  if (mode === 'llm' && !args.noLlm) call = createModelCall(new Anthropic(), cost, journal);
-  if (!heuristicForced && !hasAnthropicKey && !args.noLlm) {
-    journal.log('ANTHROPIC_API_KEY absente : mode de secours sans modèle.');
+  if (!heuristicForced && !args.noLlm) journal.log(availability.message);
+  if (mode === 'llm' && !args.noLlm) {
+    call = createProviderCall(fournisseur, {
+      cost,
+      journal,
+      timeoutMs: cfg.settings.curateur.delai_cli_secondes * 1000,
+      runner: deps.cliRunner,
+    });
   }
   const measures = (): RunMeasures => ({
     mode,
+    fournisseur,
     cost,
     quota,
     steps,
@@ -479,7 +488,7 @@ export async function run(argv: string[], now = new Date()): Promise<number> {
         }
       } catch (err) {
         if (!(err instanceof ModelUnavailableError)) throw err;
-        journal.log(`${err.message} : mode de secours sans modèle.`);
+        journal.log(`${err.message} : mode de secours sans modèle, sans bascule vers un autre fournisseur.`);
         mode = 'heuristic';
         call = null;
       }

@@ -43,7 +43,7 @@ YouTube (RSS, Data API v3) ──> pipeline (Actions, tous les jours, publie tou
 2. Collecte RSS des chaînes, découverte par recherche (20 requêtes au plus), enrichissement `videos.list`.
 3. Filtre dur (durée, Shorts, directs, catégories YouTube, mots-clés, chaînes exclues, déjà proposé, déjà vu ou noté « Bullshit »).
 4. Chapitres et liens podcast extraits des descriptions, transcription au mieux.
-5. Curation par lots avec Claude (sortie structurée validée par zod), assemblage déterministe, passe éditoriale.
+5. Curation par lots avec Claude (sortie structurée validée par zod), assemblage déterministe, passe éditoriale. Par défaut, les appels passent par la CLI Claude Code sur l'abonnement de Romain (`pipeline/src/claude-cli.ts`) ; l'API Anthropic reste possible (`curateur.fournisseur: api`, `pipeline/src/provider.ts`).
 6. Contrôles, écriture de `data/`, commit, puis déploiement appelé directement (pas de déclenchement par push).
 7. En cas d'échec : `latest.json` intact, `status.json` en échec, issue « Rafraîchissement en échec ».
 

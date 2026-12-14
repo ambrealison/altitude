@@ -1,5 +1,6 @@
 // Token usage and cost accounting, from the `usage` block of each Claude API response and the
-// prices in config/settings.yaml (`tarifs_usd_par_mtok`).
+// prices in config/settings.yaml (`tarifs_usd_par_mtok`). On the subscription, the CLI reports its
+// own API-equivalent cost (`total_cost_usd`), which is used as is.
 import type { Tarif } from './config.ts';
 
 /** The usage fields we bill on (a subset of the SDK's usage object). */
@@ -43,10 +44,12 @@ export class CostTracker {
   /**
    * Price a call with the model that actually served it (a server-side fallback can switch
    * models), falling back to the requested model's price, then to the most expensive known one.
+   * `knownUsd`, when given, is a cost already computed by the caller (the CLI's `total_cost_usd`).
    */
-  add(usage: TokenUsage, servedBy: string, requested: string): number {
+  add(usage: TokenUsage, servedBy: string, requested: string, knownUsd?: number): number {
     const tarif = this.tarifs[servedBy] ?? this.tarifs[requested] ?? this.maxTarif();
-    const cost = callCost(usage, tarif);
+    const known = knownUsd !== undefined && Number.isFinite(knownUsd) && knownUsd >= 0;
+    const cost = known ? knownUsd : callCost(usage, tarif);
     this.inputTokens += usage.input_tokens;
     this.outputTokens += usage.output_tokens;
     this.cacheReadTokens += usage.cache_read_input_tokens ?? 0;

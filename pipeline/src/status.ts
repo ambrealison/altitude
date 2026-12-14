@@ -1,6 +1,6 @@
 // Step 12: run journal. data/status.json (read by the app) and the GitHub job summary.
 import { join } from 'node:path';
-import { type Edition, Status } from '../../shared/schema.ts';
+import { type Edition, type Fournisseur, Status } from '../../shared/schema.ts';
 import { type CostTracker, roundUsd } from './cost.ts';
 import { formatDuration, frenchDate, isoSeconds, readJsonIfExists, writeJson } from './util.ts';
 import type { QuotaMeter } from './youtube.ts';
@@ -16,18 +16,29 @@ export function writeStatus(root: string, status: Status): void {
 
 export interface RunMeasures {
   mode: 'llm' | 'heuristic';
+  /** Provider chosen in settings.yaml (used or not: `mode` says whether the model ran). */
+  fournisseur: Fournisseur;
   cost: CostTracker;
   quota: QuotaMeter;
   steps: Record<string, number>;
   budgetUsd: number;
 }
 
+/**
+ * The monthly budget alert concerns money actually billed: on the subscription the cost is an
+ * API-equivalent figure, so it never raises the alert.
+ */
+export function costAlert(m: Pick<RunMeasures, 'fournisseur' | 'cost' | 'budgetUsd'>): boolean {
+  return m.fournisseur === 'api' && m.cost.alert(m.budgetUsd);
+}
+
 function measures(m: RunMeasures) {
   return {
     mode: m.mode,
+    fournisseur: m.fournisseur,
     cout_usd: roundUsd(m.cost.usd),
     cout_mensuel_projete_usd: roundUsd(m.cost.monthly()),
-    alerte_cout: m.cost.alert(m.budgetUsd),
+    alerte_cout: costAlert(m),
     quota_youtube: m.quota.units,
     jetons: {
       entree: m.cost.inputTokens,
@@ -89,18 +100,23 @@ export function stepsTable(steps: Record<string, number>): string {
 }
 
 export function measuresMarkdown(m: RunMeasures): string {
-  const alert = m.cost.alert(m.budgetUsd);
+  const alert = costAlert(m);
+  const subscription = m.fournisseur === 'abonnement';
+  const costLine = subscription
+    ? `- Coût du passage : ${m.cost.usd.toFixed(3)} $ en équivalent API, couvert par l'abonnement (rien n'est facturé) ; projection mensuelle : ${m.cost.monthly().toFixed(2)} $ en équivalent API, sans alerte de budget`
+    : `- Coût estimé du passage : ${m.cost.usd.toFixed(3)} $ ; projection mensuelle : ${m.cost.monthly().toFixed(2)} $${
+        alert ? ` (au dessus du seuil d'alerte de ${m.budgetUsd} $)` : ''
+      }`;
   return [
     `- Mode : ${m.mode === 'llm' ? 'curateur Claude' : 'secours sans modèle'}`,
+    `- Fournisseur du modèle : ${subscription ? 'abonnement Claude (CLI claude)' : "API Anthropic (facturée à l'usage)"}`,
     `- Quota YouTube consommé : ${m.quota.units} unités (${
       Object.entries(m.quota.byMethod)
         .map(([k, v]) => `${k} ${v}`)
         .join(', ') || 'aucune'
     })`,
     `- Jetons : ${m.cost.inputTokens} en entrée, ${m.cost.outputTokens} en sortie, ${m.cost.cacheReadTokens} lus en cache, ${m.cost.cacheWriteTokens} écrits en cache (${m.cost.calls} appels)`,
-    `- Coût estimé du passage : ${m.cost.usd.toFixed(3)} $ ; projection mensuelle : ${m.cost.monthly().toFixed(2)} $${
-      alert ? ` (au dessus du seuil d'alerte de ${m.budgetUsd} $)` : ''
-    }`,
+    costLine,
   ].join('\n');
 }
 

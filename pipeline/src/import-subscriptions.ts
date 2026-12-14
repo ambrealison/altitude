@@ -6,14 +6,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Anthropic from '@anthropic-ai/sdk';
 import { isMap, isSeq, parseDocument, type YAMLMap } from 'yaml';
 import { z } from 'zod';
 import { PILIERS, sanitizeDashes } from '../../shared/schema.ts';
 import { type Config, loadConfig, ROOT, vocabularyText } from './config.ts';
 import { CostTracker } from './cost.ts';
-import { callWithRetry, createModelCall, type ModelCall } from './curate.ts';
+import { callWithRetry, type ModelCall } from './curate.ts';
 import { isExcludedChannelName } from './filter.ts';
+import { costLabel, createProviderCall, providerAvailability } from './provider.ts';
 import { isoDay, Journal, writeText } from './util.ts';
 import { type ChannelInfo, YouTubeApi } from './youtube.ts';
 
@@ -175,7 +175,7 @@ export function proposalsMarkdown(
     let proposition = 'à classer à la main';
     let raison = proposals.size
       ? 'pas de proposition du curateur'
-      : 'pas de clé Anthropic : aucune proposition automatique';
+      : 'pas de modèle disponible : aucune proposition automatique';
     if (excludedByPattern.has(s.id)) {
       proposition = '`exclue`';
       raison = 'chaîne exclue par motif (filters.yaml)';
@@ -225,13 +225,21 @@ async function main(): Promise<void> {
 
   let proposals = new Map<string, Proposal>();
   const toPropose = added.filter((s) => !excludedByPattern.has(s.id));
-  if (toPropose.length && process.env.ANTHROPIC_API_KEY) {
+  const fournisseur = cfg.settings.curateur.fournisseur;
+  const availability = providerAvailability(fournisseur);
+  if (toPropose.length) journal.log(availability.message);
+  if (toPropose.length && availability.ok) {
     const info = process.env.YOUTUBE_API_KEY
       ? await new YouTubeApi(process.env.YOUTUBE_API_KEY).channels(toPropose.map((s) => s.id))
       : new Map<string, ChannelInfo>();
     const cost = new CostTracker(cfg.settings.tarifs_usd_par_mtok);
-    proposals = await propose(toPropose, info, cfg, createModelCall(new Anthropic(), cost, journal), journal);
-    journal.log(`Propositions du curateur : ${cost.usd.toFixed(3)} $.`);
+    const call = createProviderCall(fournisseur, {
+      cost,
+      journal,
+      timeoutMs: cfg.settings.curateur.delai_cli_secondes * 1000,
+    });
+    proposals = await propose(toPropose, info, cfg, call, journal);
+    journal.log(`Propositions du curateur : ${costLabel(fournisseur, cost.usd)}.`);
   }
 
   writeFileSync(path, doc.toString({ lineWidth: 0, flowCollectionPadding: false }));

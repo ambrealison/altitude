@@ -10,6 +10,7 @@ Altitude remplace YouTube pour Romain : une PWA installée sur iPhone qui propos
     npm run test:e2e       # Playwright, viewport iPhone 15
     npm run pipeline -- --dry-run --no-llm --data-dir <dépôt privé local>   # collecte sans modèle, pipeline/out/candidates.json
     npm run pipeline -- --dry-run --data-dir <dépôt privé local>            # passage complet sans publier
+    ALTITUDE_CLI_LOCAL=1 npm run pipeline -- --dry-run --data-dir <...>     # idem sur la session claude locale (abonnement)
     npm run sources:resolve                  # handles YouTube -> channel_id (--web : sans clé, à confirmer)
     npm run library:propose / library:apply  # bibliothèque : propositions puis validation par Romain
     npm run import:subscriptions -- f.csv    # abonnements Takeout -> a_classer
@@ -33,6 +34,7 @@ Avant de pousser, vérifier l'arbre commité et pas seulement le dossier de trav
 - **Aucun tiret cadratin (U+2014) ni demi-cadratin (U+2013)**, nulle part : interface, textes générés, doc, code. `test/no-dashes.test.ts` échoue sinon. Dans le code, construire ces caractères avec `String.fromCharCode` ou `\u` plutôt que les écrire.
 - **Zéro invention** : aucun identifiant de vidéo ou de chaîne, horodatage ou citation qui ne vienne de l'API YouTube ou du cahier des charges. `meilleur_passage` seulement à partir de chapitres ou d'une transcription réellement obtenus.
 - **Secrets** : jamais dans le code, les logs ou la conversation. Donner à Romain la commande `gh secret set` à lancer lui-même (voir `docs/SECRETS.md`).
+- **Modèle sur l'abonnement** : par défaut, tous les appels au modèle passent par la CLI Claude Code (`claude -p`, secret `CLAUDE_CODE_OAUTH_TOKEN`), jamais par l'API payante ; `ANTHROPIC_API_KEY` et `ANTHROPIC_AUTH_TOKEN` sont retirées de l'environnement de la CLI. L'API n'est utilisée qu'avec `curateur.fournisseur: api`. Jamais de bascule silencieuse d'un fournisseur à l'autre. Aucun test ne lance le vrai `claude` (runner injecté).
 - **Dépôt public** : ne jamais y écrire le nom du dépôt de données privé, une URL privée, le nom d'un client ou prospect d'Altera, un chiffre interne ou un contact. La ligne « Pour Altera » reste générale.
 - **Produit** : édition finie (jamais de défilement infini), aucune lecture automatique, iframe retirée dès l'événement ENDED, aucun chiffre de popularité affiché, titres sobres, pas de miniatures par défaut, pas de notification ni de badge ni de série de jours.
 - **Curation** : seuils 7 (priorité, confiance, abonnement), 8 (découverte), 8 dans tous les cas pour le pilier Intériorité. Pénalités : putaclic, IA anxiogène sans analyse, hustle, pseudo-science, spiritualité commerciale, compilations. Exclusions : divertissement, Shorts, Blitzstream, extraits.

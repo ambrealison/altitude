@@ -7,9 +7,12 @@ export const ENERGIES = ['legere', 'moyenne', 'haute'] as const;
 export const LANGUES = ['fr', 'en'] as const;
 export const ORIGINES = ['priorite', 'confiance', 'abonnement', 'decouverte', 'bibliotheque'] as const;
 export const VERDICTS = ['pepite', 'bien', 'bof', 'bullshit'] as const;
+/** Who runs the model calls: the Claude subscription (Claude Code CLI) or the Anthropic API. */
+export const FOURNISSEURS = ['abonnement', 'api'] as const;
 
 export type Pilier = (typeof PILIERS)[number];
 export type Verdict = (typeof VERDICTS)[number];
+export type Fournisseur = (typeof FOURNISSEURS)[number];
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 const CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
@@ -102,6 +105,9 @@ export const Status = z.object({
   raison: z.string().nullable(),
   edition: Day.nullable(),
   mode: z.enum(['llm', 'heuristic', 'manuel']),
+  // Optional so that older status files stay valid. With `abonnement`, the costs below are an
+  // API-equivalent figure covered by the subscription (nothing billed) and `alerte_cout` stays false.
+  fournisseur: z.enum(FOURNISSEURS).optional(),
   cout_usd: z.number().nonnegative(),
   cout_mensuel_projete_usd: z.number().nonnegative(),
   alerte_cout: z.boolean(),

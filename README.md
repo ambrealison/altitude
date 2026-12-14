@@ -52,12 +52,17 @@ Dans GitHub : onglet **Actions**, workflow **Rafraîchissement**, **Run workflow
 
 ## Lire les coûts
 
-Chaque passage écrit dans `data/status.json` et dans le résumé du job : unités de quota YouTube, jetons consommés, coût estimé du passage et coût mensuel projeté. Au delà de 15 dollars par mois projetés, `alerte_cout` passe à `true` et le résumé le signale. Sans clé Anthropic, ou si l'API échoue, le pipeline publie une **édition de secours** sans modèle (chaînes prioritaires et de confiance uniquement), signalée dans l'édito.
+Par défaut, le curateur tourne **sur ton abonnement Claude** (CLI Claude Code, secret `CLAUDE_CODE_OAUTH_TOKEN`) : rien n'est facturé à l'usage, les appels comptent seulement dans les limites de l'abonnement. Le choix se fait dans `config/settings.yaml` (`fournisseur: abonnement` ou `api` sous `curateur`) et chaque passage l'écrit dans son journal.
+
+Chaque passage écrit dans `data/status.json` (champ `fournisseur`) et dans le résumé du job : unités de quota YouTube, jetons consommés, coût du passage et coût mensuel projeté. Sur l'abonnement, ce coût est un **équivalent API, couvert par l'abonnement** : un repère, pas une dépense, et il ne déclenche jamais d'alerte. Avec l'option API (`ANTHROPIC_API_KEY`), c'est une vraie dépense : au delà de 15 dollars par mois projetés, `alerte_cout` passe à `true` et le résumé le signale.
+
+Sans le secret du fournisseur choisi, ou s'il échoue (jeton expiré, limite de l'abonnement atteinte, API indisponible), le pipeline publie une **édition de secours** sans modèle (chaînes prioritaires et de confiance uniquement), signalée dans l'édito. Il ne bascule jamais d'un fournisseur payant à l'autre.
 
 ## Tout arrêter
 
 - Mettre en pause les éditions : Actions, workflow **Rafraîchissement**, menu « ... », **Disable workflow** (ou `gh workflow disable refresh.yml --repo ambrealison/altitude`).
-- Couper la dépense : supprime le secret `ANTHROPIC_API_KEY` (le pipeline passe en mode de secours) ou révoque la clé dans la console Anthropic.
+- Couper le modèle : supprime le secret `CLAUDE_CODE_OAUTH_TOKEN` (le pipeline passe en mode de secours) ou révoque le jeton dans les réglages de ton compte Claude sur claude.ai.
+- Avec l'option API, couper la dépense : supprime le secret `ANTHROPIC_API_KEY` ou révoque la clé dans la console Anthropic.
 - Retirer le site : Settings, Pages, **Unpublish site**.
 - Sur l'iPhone : supprime l'icône ; les données locales partent avec.
 
@@ -74,5 +79,6 @@ Le pipeline en local (avec tes clés dans l'environnement du terminal, jamais da
 
     npm run pipeline -- --dry-run --no-llm --data-dir <dossier-du-dépôt-privé>   # collecte et filtre, sans modèle
     npm run pipeline -- --dry-run --data-dir <dossier-du-dépôt-privé>            # passage complet, sans publier
+    ALTITUDE_CLI_LOCAL=1 npm run pipeline -- --dry-run --data-dir <dossier-du-dépôt-privé>   # idem avec ta session claude locale
 
 Architecture : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Décisions : [docs/DECISIONS.md](docs/DECISIONS.md). Règles permanentes pour Claude Code : [CLAUDE.md](CLAUDE.md).

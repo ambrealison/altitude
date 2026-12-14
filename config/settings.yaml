@@ -42,6 +42,10 @@ seuils:
 
 curateur:
   mode: llm # llm ou heuristic (mode de secours sans modèle)
+  # abonnement : appels par la CLI Claude Code sur ton abonnement Claude (secret CLAUDE_CODE_OAUTH_TOKEN) ;
+  # api : API Anthropic facturée à l'usage (secret ANTHROPIC_API_KEY). Jamais de bascule de l'un à l'autre.
+  fournisseur: abonnement
+  delai_cli_secondes: 300 # au delà, l'appel à la CLI est arrêté puis relancé une fois
   taille_lot: 18 # 15 à 20 candidats par appel
   modele_notation: claude-sonnet-5-5
   effort_notation: low

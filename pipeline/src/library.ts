@@ -1,13 +1,13 @@
 // Permanent library (spec 4.4).
 //   npm run library:propose  search the themes of spec 12.3, verify each candidate (exists,
-//                            20 minutes or more, embeddable), ask the curator when a key exists,
+//                            20 minutes or more, embeddable), ask the curator when the model
+//                            provider of settings.yaml is available (provider.ts),
 //                            and write docs/BIBLIOTHEQUE_A_VALIDER.md (one checkbox each)
 //   npm run library:apply    copy only the checked candidates into data/library.json
 // Nothing enters data/library.json without Romain's check mark.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import {
   ENERGIES,
@@ -20,16 +20,10 @@ import {
 } from '../../shared/schema.ts';
 import { type Config, loadConfig, ROOT, vocabularyText } from './config.ts';
 import { CostTracker } from './cost.ts';
-import {
-  adjustEnvies,
-  baseVideo,
-  callWithRetry,
-  createModelCall,
-  denseRange,
-  type ModelCall,
-} from './curate.ts';
+import { adjustEnvies, baseVideo, callWithRetry, denseRange, type ModelCall } from './curate.ts';
 import { toCandidate } from './enrich.ts';
 import { hardFilter } from './filter.ts';
+import { costLabel, createProviderCall, providerAvailability } from './provider.ts';
 import { addChaptersAndPodcasts } from './transcripts.ts';
 import type { Candidate } from './types.ts';
 import { formatDuration, isoDay, Journal, writeJson, writeText } from './util.ts';
@@ -176,7 +170,7 @@ export function proposalMarkdown(
   const lines = [
     '# Bibliothèque à valider',
     '',
-    `Généré par \`npm run library:propose\` le ${date}${curated ? ', avec les propositions du curateur' : ', sans curateur (clé Anthropic absente) : complète la ligne « Pourquoi » de chaque vidéo que tu coches'}.`,
+    `Généré par \`npm run library:propose\` le ${date}${curated ? ', avec les propositions du curateur' : ', sans curateur (aucun modèle disponible, voir docs/SECRETS.md) : complète la ligne « Pourquoi » de chaque vidéo que tu coches'}.`,
     '',
     "Coche `[x]` les vidéos à garder, corrige si besoin le titre sobre ou la ligne « Pourquoi c'est un classique », puis lance `npm run library:apply`. Rien n'entre dans `data/library.json` sans ta coche. Chaque vidéo a été vérifiée par l'API YouTube : elle existe, dure 20 minutes ou plus et peut être intégrée.",
     '',
@@ -319,11 +313,18 @@ async function propose(cfg: Config): Promise<void> {
   );
 
   let curated: Awaited<ReturnType<typeof curateLibrary>> | null = null;
-  if (process.env.ANTHROPIC_API_KEY) {
+  const fournisseur = cfg.settings.curateur.fournisseur;
+  const availability = providerAvailability(fournisseur);
+  journal.log(availability.message);
+  if (availability.ok) {
     const cost = new CostTracker(cfg.settings.tarifs_usd_par_mtok);
-    const call = createModelCall(new Anthropic(), cost, journal);
+    const call = createProviderCall(fournisseur, {
+      cost,
+      journal,
+      timeoutMs: cfg.settings.curateur.delai_cli_secondes * 1000,
+    });
     curated = await curateLibrary(verified, cfg, call, journal);
-    journal.log(`Curateur : ${cost.usd.toFixed(3)} $.`);
+    journal.log(`Curateur : ${costLabel(fournisseur, cost.usd)}.`);
   }
 
   const items: Array<{ video: z.infer<typeof LibraryVideo>; theme: string }> = [];

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
-import { ChannelId, ENERGIES, LANGUES, PILIERS, type Pilier } from '../../shared/schema.ts';
+import { ChannelId, ENERGIES, FOURNISSEURS, LANGUES, PILIERS, type Pilier } from '../../shared/schema.ts';
 
 export const ROOT = join(import.meta.dirname, '..', '..');
 
@@ -95,6 +95,9 @@ const SettingsFile = z.object({
   }),
   curateur: z.object({
     mode: z.enum(['llm', 'heuristic']),
+    // Never switches from one paid provider to the other: unavailable means heuristic mode.
+    fournisseur: z.enum(FOURNISSEURS).default('abonnement'),
+    delai_cli_secondes: int.positive().default(300),
     taille_lot: int.min(1).max(40),
     modele_notation: z.string().min(1),
     effort_notation: z.enum(EFFORTS),

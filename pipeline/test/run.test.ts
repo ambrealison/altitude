@@ -1,9 +1,11 @@
-// End-to-end dry runs with YouTube and the Claude API mocked at the fetch level (no network).
+// End-to-end dry runs with YouTube and the Claude API mocked at the fetch level, and the Claude
+// Code CLI replaced by an injected runner (no network, no subprocess, no quota).
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Edition } from '../../shared/schema.ts';
+import type { CliInvocation, CliOutcome, CliRunner } from '../src/claude-cli.ts';
 import { run } from '../src/cli.ts';
 import { ROOT } from '../src/config.ts';
 import { cfg } from './helpers.ts';
@@ -95,11 +97,9 @@ function mockFetch(recorded: Recorded[]) {
 }
 
 /** A fake Claude: keeps every candidate in the channel's pillar, then picks one track per pillar. */
-function claude(body: Record<string, unknown>): Response {
-  const messages = body.messages as Array<{ content: string }>;
-  const user = messages[0]!.content;
+function fakeAnswer(model: unknown, user: string): unknown {
   let out: unknown;
-  if (body.model === cfg().settings.curateur.modele_notation) {
+  if (model === cfg().settings.curateur.modele_notation) {
     const payload = JSON.parse(user.slice(user.indexOf('\n{') + 1)) as {
       videos: Array<Record<string, unknown>>;
     };
@@ -137,6 +137,13 @@ function claude(body: Record<string, unknown>): Response {
       rows.find((r) => (r.envies as string[]).includes('bousculer') && !pistes.includes(r.id))?.id ?? null;
     out = { edito: 'Trois fils pour cette édition. Une vidéo à ne pas rater.', pistes, joker };
   }
+  return out;
+}
+
+/** The fake Claude behind the Messages API. */
+function claude(body: Record<string, unknown>): Response {
+  const messages = body.messages as Array<{ content: string }>;
+  const out = fakeAnswer(body.model, messages[0]!.content);
   return json({
     id: 'msg_test',
     type: 'message',
@@ -152,6 +159,31 @@ function claude(body: Record<string, unknown>): Response {
       cache_read_input_tokens: 2500,
     },
   });
+}
+
+/** The fake Claude behind the CLI: same answers, in the shape of `claude -p --output-format json`. */
+function fakeCli(calls: CliInvocation[], fail = false): CliRunner {
+  return async (inv): Promise<CliOutcome> => {
+    calls.push(inv);
+    const model = inv.args[inv.args.indexOf('--model') + 1];
+    const result = fail
+      ? { is_error: true, result: 'Failed to authenticate: OAuth session expired', structured_output: null }
+      : { is_error: false, result: '', structured_output: fakeAnswer(model, inv.input) };
+    const stdout = JSON.stringify({
+      type: 'result',
+      subtype: 'success',
+      ...result,
+      stop_reason: 'end_turn',
+      total_cost_usd: fail ? 0 : 0.05,
+      num_turns: 2,
+      usage: fail
+        ? { input_tokens: 0, output_tokens: 0 }
+        : { input_tokens: 5000, output_tokens: 1500, cache_read_input_tokens: 2500 },
+      modelUsage: fail ? {} : { [String(model)]: {} },
+      session_id: 'test',
+    });
+    return { stdout, stderr: '', code: fail ? 1 : 0, timedOut: false, spawnError: null };
+  };
 }
 
 describe('dry run, end to end', () => {
@@ -191,9 +223,14 @@ describe('dry run, end to end', () => {
     expect(readFileSync(join(ROOT, 'data', 'latest.json'), 'utf8')).toBe(latest);
   });
 
-  it('model mode: structured outputs through the SDK, tracks and joker from the editorial pass', async () => {
+  it('API provider: structured outputs through the SDK, tracks and joker from the editorial pass', async () => {
     vi.stubEnv('ANTHROPIC_API_KEY', 'sk-test');
-    const code = await run(['--dry-run', '--data-dir', absent], NOW);
+    const cli: CliInvocation[] = [];
+    const code = await run(['--dry-run', '--data-dir', absent], NOW, {
+      fournisseur: 'api',
+      cliRunner: fakeCli(cli),
+    });
+    expect(cli).toHaveLength(0);
     expect(code).toBe(0);
     const e = preview();
     expect(e.secours).toBe(false);
@@ -220,5 +257,67 @@ describe('dry run, end to end', () => {
     expect(system.at(-1)!.cache_control).toEqual({ type: 'ephemeral' });
     const searches = recorded.filter((r) => r.url.includes('/youtube/v3/search'));
     expect(searches).toHaveLength(cfg().settings.decouverte.max_requetes_par_passage);
+  });
+
+  it('subscription provider (default): every call through the CLI, none to the API even with a key present', async () => {
+    vi.stubEnv('CLAUDE_CODE_OAUTH_TOKEN', 'oauth-test');
+    vi.stubEnv('ANTHROPIC_API_KEY', 'sk-test');
+    const logs: string[] = [];
+    vi.spyOn(console, 'log').mockImplementation((line: string) => {
+      logs.push(line);
+    });
+    const cli: CliInvocation[] = [];
+    const code = await run(['--dry-run', '--data-dir', absent], NOW, { cliRunner: fakeCli(cli) });
+    expect(code).toBe(0);
+    const e = preview();
+    expect(e.secours).toBe(false);
+    expect(e.videos).toHaveLength(18);
+    expect(e.pistes).toHaveLength(3);
+    expect(e.edito).toContain('Trois fils');
+    expect(recorded.some((r) => r.url.includes('anthropic'))).toBe(false);
+    expect(cli.length).toBeGreaterThan(1);
+    for (const inv of cli) {
+      expect(inv.command).toBe('claude');
+      expect(inv.env.ANTHROPIC_API_KEY).toBeUndefined();
+      expect(inv.env.CLAUDE_CODE_OAUTH_TOKEN).toBe('oauth-test');
+      expect(inv.args).toContain('--json-schema');
+    }
+    const notation = cli.filter((i) => i.args.includes(cfg().settings.curateur.modele_notation));
+    expect(notation.length).toBeGreaterThan(0);
+    expect(notation[0]!.args[notation[0]!.args.indexOf('--effort') + 1]).toBe(
+      cfg().settings.curateur.effort_notation,
+    );
+    expect(cli.some((i) => i.args.includes(cfg().settings.curateur.modele_edition))).toBe(true);
+    expect(logs.some((l) => l.startsWith('Modèle : abonnement Claude'))).toBe(true);
+    expect(logs.some((l) => l.includes('en équivalent API (abonnement)'))).toBe(true);
+  });
+
+  it('subscription provider failing (expired token): each batch tried twice, then the heuristic edition', async () => {
+    vi.stubEnv('CLAUDE_CODE_OAUTH_TOKEN', 'oauth-test');
+    vi.stubEnv('ANTHROPIC_API_KEY', 'sk-test');
+    const cli: CliInvocation[] = [];
+    const code = await run(['--dry-run', '--data-dir', absent], NOW, { cliRunner: fakeCli(cli, true) });
+    expect(code).toBe(0);
+    const e = preview();
+    expect(e.secours).toBe(true);
+    expect(e.edito).toBe("Édition de secours, la sélection n'a pas été relue.");
+    expect(cli.length % 2).toBe(0);
+    expect(cli.length).toBeGreaterThanOrEqual(2);
+    expect(recorded.some((r) => r.url.includes('anthropic'))).toBe(false);
+  });
+
+  it('subscription provider without its token: heuristic edition, the API key is never used', async () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', 'sk-test');
+    const logs: string[] = [];
+    vi.spyOn(console, 'log').mockImplementation((line: string) => {
+      logs.push(line);
+    });
+    const cli: CliInvocation[] = [];
+    const code = await run(['--dry-run', '--data-dir', absent], NOW, { cliRunner: fakeCli(cli) });
+    expect(code).toBe(0);
+    expect(preview().secours).toBe(true);
+    expect(cli).toHaveLength(0);
+    expect(recorded.some((r) => r.url.includes('anthropic'))).toBe(false);
+    expect(logs.some((l) => l.includes('CLAUDE_CODE_OAUTH_TOKEN est absent'))).toBe(true);
   });
 });
