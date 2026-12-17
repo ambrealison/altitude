@@ -1,20 +1,37 @@
 {
   "schema": 1,
   "ok": true,
-  "date": "2026-12-14T12:39:19Z",
-  "derniere_reussite": "2026-12-14T12:39:19Z",
+  "date": "2026-12-17T10:57:04Z",
+  "derniere_reussite": "2026-12-17T10:57:04Z",
   "raison": null,
-  "edition": "2026-12-14",
-  "mode": "manuel",
-  "cout_usd": 0,
-  "cout_mensuel_projete_usd": 0,
+  "edition": "2026-12-17",
+  "mode": "llm",
+  "fournisseur": "abonnement",
+  "cout_usd": 1.781,
+  "cout_mensuel_projete_usd": 17.8104,
   "alerte_cout": false,
-  "quota_youtube": 0,
+  "quota_youtube": 2010,
   "jetons": {
-    "entree": 0,
-    "sortie": 0
+    "entree": 38,
+    "sortie": 70232,
+    "cache_lecture": 75055,
+    "cache_ecriture": 259488
   },
   "etapes": {
-    "videos": 17
+    "sources": 48,
+    "collectees": 167,
+    "reserve": 46,
+    "requetes": 20,
+    "decouvertes": 294,
+    "enrichies": 457,
+    "apres_filtre": 319,
+    "chapitres": 112,
+    "podcasts": 21,
+    "transcriptions": 0,
+    "notees": 311,
+    "retenues": 61,
+    "lots_ecartes": 0,
+    "edition": 18,
+    "bibliotheque": 0
   }
 }
